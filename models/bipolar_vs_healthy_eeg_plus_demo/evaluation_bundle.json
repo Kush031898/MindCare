@@ -1,0 +1,3021 @@
+{
+  "task": "bipolar_vs_healthy",
+  "eeg_only": false,
+  "class_names": [
+    "Healthy control",
+    "Bipolar disorder"
+  ],
+  "sample_count": 162,
+  "positive_count": 67,
+  "negative_count": 95,
+  "k_features": 45,
+  "feature_names": [
+    "sex",
+    "age",
+    "education",
+    "IQ",
+    "AB.A.delta.a.FP1",
+    "AB.A.delta.b.FP2",
+    "AB.A.delta.c.F7",
+    "AB.A.delta.d.F3",
+    "AB.A.delta.e.Fz",
+    "AB.A.delta.f.F4",
+    "AB.A.delta.g.F8",
+    "AB.A.delta.h.T3",
+    "AB.A.delta.i.C3",
+    "AB.A.delta.j.Cz",
+    "AB.A.delta.k.C4",
+    "AB.A.delta.l.T4",
+    "AB.A.delta.m.T5",
+    "AB.A.delta.n.P3",
+    "AB.A.delta.o.Pz",
+    "AB.A.delta.p.P4",
+    "AB.A.delta.q.T6",
+    "AB.A.delta.r.O1",
+    "AB.A.delta.s.O2",
+    "AB.B.theta.a.FP1",
+    "AB.B.theta.b.FP2",
+    "AB.B.theta.c.F7",
+    "AB.B.theta.d.F3",
+    "AB.B.theta.e.Fz",
+    "AB.B.theta.f.F4",
+    "AB.B.theta.g.F8",
+    "AB.B.theta.h.T3",
+    "AB.B.theta.i.C3",
+    "AB.B.theta.j.Cz",
+    "AB.B.theta.k.C4",
+    "AB.B.theta.l.T4",
+    "AB.B.theta.m.T5",
+    "AB.B.theta.n.P3",
+    "AB.B.theta.o.Pz",
+    "AB.B.theta.p.P4",
+    "AB.B.theta.q.T6",
+    "AB.B.theta.r.O1",
+    "AB.B.theta.s.O2",
+    "AB.C.alpha.a.FP1",
+    "AB.C.alpha.b.FP2",
+    "AB.C.alpha.c.F7",
+    "AB.C.alpha.d.F3",
+    "AB.C.alpha.e.Fz",
+    "AB.C.alpha.f.F4",
+    "AB.C.alpha.g.F8",
+    "AB.C.alpha.h.T3",
+    "AB.C.alpha.i.C3",
+    "AB.C.alpha.j.Cz",
+    "AB.C.alpha.k.C4",
+    "AB.C.alpha.l.T4",
+    "AB.C.alpha.m.T5",
+    "AB.C.alpha.n.P3",
+    "AB.C.alpha.o.Pz",
+    "AB.C.alpha.p.P4",
+    "AB.C.alpha.q.T6",
+    "AB.C.alpha.r.O1",
+    "AB.C.alpha.s.O2",
+    "AB.D.beta.a.FP1",
+    "AB.D.beta.b.FP2",
+    "AB.D.beta.c.F7",
+    "AB.D.beta.d.F3",
+    "AB.D.beta.e.Fz",
+    "AB.D.beta.f.F4",
+    "AB.D.beta.g.F8",
+    "AB.D.beta.h.T3",
+    "AB.D.beta.i.C3",
+    "AB.D.beta.j.Cz",
+    "AB.D.beta.k.C4",
+    "AB.D.beta.l.T4",
+    "AB.D.beta.m.T5",
+    "AB.D.beta.n.P3",
+    "AB.D.beta.o.Pz",
+    "AB.D.beta.p.P4",
+    "AB.D.beta.q.T6",
+    "AB.D.beta.r.O1",
+    "AB.D.beta.s.O2",
+    "AB.E.highbeta.a.FP1",
+    "AB.E.highbeta.b.FP2",
+    "AB.E.highbeta.c.F7",
+    "AB.E.highbeta.d.F3",
+    "AB.E.highbeta.e.Fz",
+    "AB.E.highbeta.f.F4",
+    "AB.E.highbeta.g.F8",
+    "AB.E.highbeta.h.T3",
+    "AB.E.highbeta.i.C3",
+    "AB.E.highbeta.j.Cz",
+    "AB.E.highbeta.k.C4",
+    "AB.E.highbeta.l.T4",
+    "AB.E.highbeta.m.T5",
+    "AB.E.highbeta.n.P3",
+    "AB.E.highbeta.o.Pz",
+    "AB.E.highbeta.p.P4",
+    "AB.E.highbeta.q.T6",
+    "AB.E.highbeta.r.O1",
+    "AB.E.highbeta.s.O2",
+    "AB.F.gamma.a.FP1",
+    "AB.F.gamma.b.FP2",
+    "AB.F.gamma.c.F7",
+    "AB.F.gamma.d.F3",
+    "AB.F.gamma.e.Fz",
+    "AB.F.gamma.f.F4",
+    "AB.F.gamma.g.F8",
+    "AB.F.gamma.h.T3",
+    "AB.F.gamma.i.C3",
+    "AB.F.gamma.j.Cz",
+    "AB.F.gamma.k.C4",
+    "AB.F.gamma.l.T4",
+    "AB.F.gamma.m.T5",
+    "AB.F.gamma.n.P3",
+    "AB.F.gamma.o.Pz",
+    "AB.F.gamma.p.P4",
+    "AB.F.gamma.q.T6",
+    "AB.F.gamma.r.O1",
+    "AB.F.gamma.s.O2",
+    "COH.A.delta.a.FP1.b.FP2",
+    "COH.A.delta.a.FP1.c.F7",
+    "COH.A.delta.a.FP1.d.F3",
+    "COH.A.delta.a.FP1.e.Fz",
+    "COH.A.delta.a.FP1.f.F4",
+    "COH.A.delta.a.FP1.g.F8",
+    "COH.A.delta.a.FP1.h.T3",
+    "COH.A.delta.a.FP1.i.C3",
+    "COH.A.delta.a.FP1.j.Cz",
+    "COH.A.delta.a.FP1.k.C4",
+    "COH.A.delta.a.FP1.l.T4",
+    "COH.A.delta.a.FP1.m.T5",
+    "COH.A.delta.a.FP1.n.P3",
+    "COH.A.delta.a.FP1.o.Pz",
+    "COH.A.delta.a.FP1.p.P4",
+    "COH.A.delta.a.FP1.q.T6",
+    "COH.A.delta.a.FP1.r.O1",
+    "COH.A.delta.a.FP1.s.O2",
+    "COH.A.delta.b.FP2.c.F7",
+    "COH.A.delta.b.FP2.d.F3",
+    "COH.A.delta.b.FP2.e.Fz",
+    "COH.A.delta.b.FP2.f.F4",
+    "COH.A.delta.b.FP2.g.F8",
+    "COH.A.delta.b.FP2.h.T3",
+    "COH.A.delta.b.FP2.i.C3",
+    "COH.A.delta.b.FP2.j.Cz",
+    "COH.A.delta.b.FP2.k.C4",
+    "COH.A.delta.b.FP2.l.T4",
+    "COH.A.delta.b.FP2.m.T5",
+    "COH.A.delta.b.FP2.n.P3",
+    "COH.A.delta.b.FP2.o.Pz",
+    "COH.A.delta.b.FP2.p.P4",
+    "COH.A.delta.b.FP2.q.T6",
+    "COH.A.delta.b.FP2.r.O1",
+    "COH.A.delta.b.FP2.s.O2",
+    "COH.A.delta.c.F7.d.F3",
+    "COH.A.delta.c.F7.e.Fz",
+    "COH.A.delta.c.F7.f.F4",
+    "COH.A.delta.c.F7.g.F8",
+    "COH.A.delta.c.F7.h.T3",
+    "COH.A.delta.c.F7.i.C3",
+    "COH.A.delta.c.F7.j.Cz",
+    "COH.A.delta.c.F7.k.C4",
+    "COH.A.delta.c.F7.l.T4",
+    "COH.A.delta.c.F7.m.T5",
+    "COH.A.delta.c.F7.n.P3",
+    "COH.A.delta.c.F7.o.Pz",
+    "COH.A.delta.c.F7.p.P4",
+    "COH.A.delta.c.F7.q.T6",
+    "COH.A.delta.c.F7.r.O1",
+    "COH.A.delta.c.F7.s.O2",
+    "COH.A.delta.d.F3.e.Fz",
+    "COH.A.delta.d.F3.f.F4",
+    "COH.A.delta.d.F3.g.F8",
+    "COH.A.delta.d.F3.h.T3",
+    "COH.A.delta.d.F3.i.C3",
+    "COH.A.delta.d.F3.j.Cz",
+    "COH.A.delta.d.F3.k.C4",
+    "COH.A.delta.d.F3.l.T4",
+    "COH.A.delta.d.F3.m.T5",
+    "COH.A.delta.d.F3.n.P3",
+    "COH.A.delta.d.F3.o.Pz",
+    "COH.A.delta.d.F3.p.P4",
+    "COH.A.delta.d.F3.q.T6",
+    "COH.A.delta.d.F3.r.O1",
+    "COH.A.delta.d.F3.s.O2",
+    "COH.A.delta.e.Fz.f.F4",
+    "COH.A.delta.e.Fz.g.F8",
+    "COH.A.delta.e.Fz.h.T3",
+    "COH.A.delta.e.Fz.i.C3",
+    "COH.A.delta.e.Fz.j.Cz",
+    "COH.A.delta.e.Fz.k.C4",
+    "COH.A.delta.e.Fz.l.T4",
+    "COH.A.delta.e.Fz.m.T5",
+    "COH.A.delta.e.Fz.n.P3",
+    "COH.A.delta.e.Fz.o.Pz",
+    "COH.A.delta.e.Fz.p.P4",
+    "COH.A.delta.e.Fz.q.T6",
+    "COH.A.delta.e.Fz.r.O1",
+    "COH.A.delta.e.Fz.s.O2",
+    "COH.A.delta.f.F4.g.F8",
+    "COH.A.delta.f.F4.h.T3",
+    "COH.A.delta.f.F4.i.C3",
+    "COH.A.delta.f.F4.j.Cz",
+    "COH.A.delta.f.F4.k.C4",
+    "COH.A.delta.f.F4.l.T4",
+    "COH.A.delta.f.F4.m.T5",
+    "COH.A.delta.f.F4.n.P3",
+    "COH.A.delta.f.F4.o.Pz",
+    "COH.A.delta.f.F4.p.P4",
+    "COH.A.delta.f.F4.q.T6",
+    "COH.A.delta.f.F4.r.O1",
+    "COH.A.delta.f.F4.s.O2",
+    "COH.A.delta.g.F8.h.T3",
+    "COH.A.delta.g.F8.i.C3",
+    "COH.A.delta.g.F8.j.Cz",
+    "COH.A.delta.g.F8.k.C4",
+    "COH.A.delta.g.F8.l.T4",
+    "COH.A.delta.g.F8.m.T5",
+    "COH.A.delta.g.F8.n.P3",
+    "COH.A.delta.g.F8.o.Pz",
+    "COH.A.delta.g.F8.p.P4",
+    "COH.A.delta.g.F8.q.T6",
+    "COH.A.delta.g.F8.r.O1",
+    "COH.A.delta.g.F8.s.O2",
+    "COH.A.delta.h.T3.i.C3",
+    "COH.A.delta.h.T3.j.Cz",
+    "COH.A.delta.h.T3.k.C4",
+    "COH.A.delta.h.T3.l.T4",
+    "COH.A.delta.h.T3.m.T5",
+    "COH.A.delta.h.T3.n.P3",
+    "COH.A.delta.h.T3.o.Pz",
+    "COH.A.delta.h.T3.p.P4",
+    "COH.A.delta.h.T3.q.T6",
+    "COH.A.delta.h.T3.r.O1",
+    "COH.A.delta.h.T3.s.O2",
+    "COH.A.delta.i.C3.j.Cz",
+    "COH.A.delta.i.C3.k.C4",
+    "COH.A.delta.i.C3.l.T4",
+    "COH.A.delta.i.C3.m.T5",
+    "COH.A.delta.i.C3.n.P3",
+    "COH.A.delta.i.C3.o.Pz",
+    "COH.A.delta.i.C3.p.P4",
+    "COH.A.delta.i.C3.q.T6",
+    "COH.A.delta.i.C3.r.O1",
+    "COH.A.delta.i.C3.s.O2",
+    "COH.A.delta.j.Cz.k.C4",
+    "COH.A.delta.j.Cz.l.T4",
+    "COH.A.delta.j.Cz.m.T5",
+    "COH.A.delta.j.Cz.n.P3",
+    "COH.A.delta.j.Cz.o.Pz",
+    "COH.A.delta.j.Cz.p.P4",
+    "COH.A.delta.j.Cz.q.T6",
+    "COH.A.delta.j.Cz.r.O1",
+    "COH.A.delta.j.Cz.s.O2",
+    "COH.A.delta.k.C4.l.T4",
+    "COH.A.delta.k.C4.m.T5",
+    "COH.A.delta.k.C4.n.P3",
+    "COH.A.delta.k.C4.o.Pz",
+    "COH.A.delta.k.C4.p.P4",
+    "COH.A.delta.k.C4.q.T6",
+    "COH.A.delta.k.C4.r.O1",
+    "COH.A.delta.k.C4.s.O2",
+    "COH.A.delta.l.T4.m.T5",
+    "COH.A.delta.l.T4.n.P3",
+    "COH.A.delta.l.T4.o.Pz",
+    "COH.A.delta.l.T4.p.P4",
+    "COH.A.delta.l.T4.q.T6",
+    "COH.A.delta.l.T4.r.O1",
+    "COH.A.delta.l.T4.s.O2",
+    "COH.A.delta.m.T5.n.P3",
+    "COH.A.delta.m.T5.o.Pz",
+    "COH.A.delta.m.T5.p.P4",
+    "COH.A.delta.m.T5.q.T6",
+    "COH.A.delta.m.T5.r.O1",
+    "COH.A.delta.m.T5.s.O2",
+    "COH.A.delta.n.P3.o.Pz",
+    "COH.A.delta.n.P3.p.P4",
+    "COH.A.delta.n.P3.q.T6",
+    "COH.A.delta.n.P3.r.O1",
+    "COH.A.delta.n.P3.s.O2",
+    "COH.A.delta.o.Pz.p.P4",
+    "COH.A.delta.o.Pz.q.T6",
+    "COH.A.delta.o.Pz.r.O1",
+    "COH.A.delta.o.Pz.s.O2",
+    "COH.A.delta.p.P4.q.T6",
+    "COH.A.delta.p.P4.r.O1",
+    "COH.A.delta.p.P4.s.O2",
+    "COH.A.delta.q.T6.r.O1",
+    "COH.A.delta.q.T6.s.O2",
+    "COH.A.delta.r.O1.s.O2",
+    "COH.B.theta.a.FP1.b.FP2",
+    "COH.B.theta.a.FP1.c.F7",
+    "COH.B.theta.a.FP1.d.F3",
+    "COH.B.theta.a.FP1.e.Fz",
+    "COH.B.theta.a.FP1.f.F4",
+    "COH.B.theta.a.FP1.g.F8",
+    "COH.B.theta.a.FP1.h.T3",
+    "COH.B.theta.a.FP1.i.C3",
+    "COH.B.theta.a.FP1.j.Cz",
+    "COH.B.theta.a.FP1.k.C4",
+    "COH.B.theta.a.FP1.l.T4",
+    "COH.B.theta.a.FP1.m.T5",
+    "COH.B.theta.a.FP1.n.P3",
+    "COH.B.theta.a.FP1.o.Pz",
+    "COH.B.theta.a.FP1.p.P4",
+    "COH.B.theta.a.FP1.q.T6",
+    "COH.B.theta.a.FP1.r.O1",
+    "COH.B.theta.a.FP1.s.O2",
+    "COH.B.theta.b.FP2.c.F7",
+    "COH.B.theta.b.FP2.d.F3",
+    "COH.B.theta.b.FP2.e.Fz",
+    "COH.B.theta.b.FP2.f.F4",
+    "COH.B.theta.b.FP2.g.F8",
+    "COH.B.theta.b.FP2.h.T3",
+    "COH.B.theta.b.FP2.i.C3",
+    "COH.B.theta.b.FP2.j.Cz",
+    "COH.B.theta.b.FP2.k.C4",
+    "COH.B.theta.b.FP2.l.T4",
+    "COH.B.theta.b.FP2.m.T5",
+    "COH.B.theta.b.FP2.n.P3",
+    "COH.B.theta.b.FP2.o.Pz",
+    "COH.B.theta.b.FP2.p.P4",
+    "COH.B.theta.b.FP2.q.T6",
+    "COH.B.theta.b.FP2.r.O1",
+    "COH.B.theta.b.FP2.s.O2",
+    "COH.B.theta.c.F7.d.F3",
+    "COH.B.theta.c.F7.e.Fz",
+    "COH.B.theta.c.F7.f.F4",
+    "COH.B.theta.c.F7.g.F8",
+    "COH.B.theta.c.F7.h.T3",
+    "COH.B.theta.c.F7.i.C3",
+    "COH.B.theta.c.F7.j.Cz",
+    "COH.B.theta.c.F7.k.C4",
+    "COH.B.theta.c.F7.l.T4",
+    "COH.B.theta.c.F7.m.T5",
+    "COH.B.theta.c.F7.n.P3",
+    "COH.B.theta.c.F7.o.Pz",
+    "COH.B.theta.c.F7.p.P4",
+    "COH.B.theta.c.F7.q.T6",
+    "COH.B.theta.c.F7.r.O1",
+    "COH.B.theta.c.F7.s.O2",
+    "COH.B.theta.d.F3.e.Fz",
+    "COH.B.theta.d.F3.f.F4",
+    "COH.B.theta.d.F3.g.F8",
+    "COH.B.theta.d.F3.h.T3",
+    "COH.B.theta.d.F3.i.C3",
+    "COH.B.theta.d.F3.j.Cz",
+    "COH.B.theta.d.F3.k.C4",
+    "COH.B.theta.d.F3.l.T4",
+    "COH.B.theta.d.F3.m.T5",
+    "COH.B.theta.d.F3.n.P3",
+    "COH.B.theta.d.F3.o.Pz",
+    "COH.B.theta.d.F3.p.P4",
+    "COH.B.theta.d.F3.q.T6",
+    "COH.B.theta.d.F3.r.O1",
+    "COH.B.theta.d.F3.s.O2",
+    "COH.B.theta.e.Fz.f.F4",
+    "COH.B.theta.e.Fz.g.F8",
+    "COH.B.theta.e.Fz.h.T3",
+    "COH.B.theta.e.Fz.i.C3",
+    "COH.B.theta.e.Fz.j.Cz",
+    "COH.B.theta.e.Fz.k.C4",
+    "COH.B.theta.e.Fz.l.T4",
+    "COH.B.theta.e.Fz.m.T5",
+    "COH.B.theta.e.Fz.n.P3",
+    "COH.B.theta.e.Fz.o.Pz",
+    "COH.B.theta.e.Fz.p.P4",
+    "COH.B.theta.e.Fz.q.T6",
+    "COH.B.theta.e.Fz.r.O1",
+    "COH.B.theta.e.Fz.s.O2",
+    "COH.B.theta.f.F4.g.F8",
+    "COH.B.theta.f.F4.h.T3",
+    "COH.B.theta.f.F4.i.C3",
+    "COH.B.theta.f.F4.j.Cz",
+    "COH.B.theta.f.F4.k.C4",
+    "COH.B.theta.f.F4.l.T4",
+    "COH.B.theta.f.F4.m.T5",
+    "COH.B.theta.f.F4.n.P3",
+    "COH.B.theta.f.F4.o.Pz",
+    "COH.B.theta.f.F4.p.P4",
+    "COH.B.theta.f.F4.q.T6",
+    "COH.B.theta.f.F4.r.O1",
+    "COH.B.theta.f.F4.s.O2",
+    "COH.B.theta.g.F8.h.T3",
+    "COH.B.theta.g.F8.i.C3",
+    "COH.B.theta.g.F8.j.Cz",
+    "COH.B.theta.g.F8.k.C4",
+    "COH.B.theta.g.F8.l.T4",
+    "COH.B.theta.g.F8.m.T5",
+    "COH.B.theta.g.F8.n.P3",
+    "COH.B.theta.g.F8.o.Pz",
+    "COH.B.theta.g.F8.p.P4",
+    "COH.B.theta.g.F8.q.T6",
+    "COH.B.theta.g.F8.r.O1",
+    "COH.B.theta.g.F8.s.O2",
+    "COH.B.theta.h.T3.i.C3",
+    "COH.B.theta.h.T3.j.Cz",
+    "COH.B.theta.h.T3.k.C4",
+    "COH.B.theta.h.T3.l.T4",
+    "COH.B.theta.h.T3.m.T5",
+    "COH.B.theta.h.T3.n.P3",
+    "COH.B.theta.h.T3.o.Pz",
+    "COH.B.theta.h.T3.p.P4",
+    "COH.B.theta.h.T3.q.T6",
+    "COH.B.theta.h.T3.r.O1",
+    "COH.B.theta.h.T3.s.O2",
+    "COH.B.theta.i.C3.j.Cz",
+    "COH.B.theta.i.C3.k.C4",
+    "COH.B.theta.i.C3.l.T4",
+    "COH.B.theta.i.C3.m.T5",
+    "COH.B.theta.i.C3.n.P3",
+    "COH.B.theta.i.C3.o.Pz",
+    "COH.B.theta.i.C3.p.P4",
+    "COH.B.theta.i.C3.q.T6",
+    "COH.B.theta.i.C3.r.O1",
+    "COH.B.theta.i.C3.s.O2",
+    "COH.B.theta.j.Cz.k.C4",
+    "COH.B.theta.j.Cz.l.T4",
+    "COH.B.theta.j.Cz.m.T5",
+    "COH.B.theta.j.Cz.n.P3",
+    "COH.B.theta.j.Cz.o.Pz",
+    "COH.B.theta.j.Cz.p.P4",
+    "COH.B.theta.j.Cz.q.T6",
+    "COH.B.theta.j.Cz.r.O1",
+    "COH.B.theta.j.Cz.s.O2",
+    "COH.B.theta.k.C4.l.T4",
+    "COH.B.theta.k.C4.m.T5",
+    "COH.B.theta.k.C4.n.P3",
+    "COH.B.theta.k.C4.o.Pz",
+    "COH.B.theta.k.C4.p.P4",
+    "COH.B.theta.k.C4.q.T6",
+    "COH.B.theta.k.C4.r.O1",
+    "COH.B.theta.k.C4.s.O2",
+    "COH.B.theta.l.T4.m.T5",
+    "COH.B.theta.l.T4.n.P3",
+    "COH.B.theta.l.T4.o.Pz",
+    "COH.B.theta.l.T4.p.P4",
+    "COH.B.theta.l.T4.q.T6",
+    "COH.B.theta.l.T4.r.O1",
+    "COH.B.theta.l.T4.s.O2",
+    "COH.B.theta.m.T5.n.P3",
+    "COH.B.theta.m.T5.o.Pz",
+    "COH.B.theta.m.T5.p.P4",
+    "COH.B.theta.m.T5.q.T6",
+    "COH.B.theta.m.T5.r.O1",
+    "COH.B.theta.m.T5.s.O2",
+    "COH.B.theta.n.P3.o.Pz",
+    "COH.B.theta.n.P3.p.P4",
+    "COH.B.theta.n.P3.q.T6",
+    "COH.B.theta.n.P3.r.O1",
+    "COH.B.theta.n.P3.s.O2",
+    "COH.B.theta.o.Pz.p.P4",
+    "COH.B.theta.o.Pz.q.T6",
+    "COH.B.theta.o.Pz.r.O1",
+    "COH.B.theta.o.Pz.s.O2",
+    "COH.B.theta.p.P4.q.T6",
+    "COH.B.theta.p.P4.r.O1",
+    "COH.B.theta.p.P4.s.O2",
+    "COH.B.theta.q.T6.r.O1",
+    "COH.B.theta.q.T6.s.O2",
+    "COH.B.theta.r.O1.s.O2",
+    "COH.C.alpha.a.FP1.b.FP2",
+    "COH.C.alpha.a.FP1.c.F7",
+    "COH.C.alpha.a.FP1.d.F3",
+    "COH.C.alpha.a.FP1.e.Fz",
+    "COH.C.alpha.a.FP1.f.F4",
+    "COH.C.alpha.a.FP1.g.F8",
+    "COH.C.alpha.a.FP1.h.T3",
+    "COH.C.alpha.a.FP1.i.C3",
+    "COH.C.alpha.a.FP1.j.Cz",
+    "COH.C.alpha.a.FP1.k.C4",
+    "COH.C.alpha.a.FP1.l.T4",
+    "COH.C.alpha.a.FP1.m.T5",
+    "COH.C.alpha.a.FP1.n.P3",
+    "COH.C.alpha.a.FP1.o.Pz",
+    "COH.C.alpha.a.FP1.p.P4",
+    "COH.C.alpha.a.FP1.q.T6",
+    "COH.C.alpha.a.FP1.r.O1",
+    "COH.C.alpha.a.FP1.s.O2",
+    "COH.C.alpha.b.FP2.c.F7",
+    "COH.C.alpha.b.FP2.d.F3",
+    "COH.C.alpha.b.FP2.e.Fz",
+    "COH.C.alpha.b.FP2.f.F4",
+    "COH.C.alpha.b.FP2.g.F8",
+    "COH.C.alpha.b.FP2.h.T3",
+    "COH.C.alpha.b.FP2.i.C3",
+    "COH.C.alpha.b.FP2.j.Cz",
+    "COH.C.alpha.b.FP2.k.C4",
+    "COH.C.alpha.b.FP2.l.T4",
+    "COH.C.alpha.b.FP2.m.T5",
+    "COH.C.alpha.b.FP2.n.P3",
+    "COH.C.alpha.b.FP2.o.Pz",
+    "COH.C.alpha.b.FP2.p.P4",
+    "COH.C.alpha.b.FP2.q.T6",
+    "COH.C.alpha.b.FP2.r.O1",
+    "COH.C.alpha.b.FP2.s.O2",
+    "COH.C.alpha.c.F7.d.F3",
+    "COH.C.alpha.c.F7.e.Fz",
+    "COH.C.alpha.c.F7.f.F4",
+    "COH.C.alpha.c.F7.g.F8",
+    "COH.C.alpha.c.F7.h.T3",
+    "COH.C.alpha.c.F7.i.C3",
+    "COH.C.alpha.c.F7.j.Cz",
+    "COH.C.alpha.c.F7.k.C4",
+    "COH.C.alpha.c.F7.l.T4",
+    "COH.C.alpha.c.F7.m.T5",
+    "COH.C.alpha.c.F7.n.P3",
+    "COH.C.alpha.c.F7.o.Pz",
+    "COH.C.alpha.c.F7.p.P4",
+    "COH.C.alpha.c.F7.q.T6",
+    "COH.C.alpha.c.F7.r.O1",
+    "COH.C.alpha.c.F7.s.O2",
+    "COH.C.alpha.d.F3.e.Fz",
+    "COH.C.alpha.d.F3.f.F4",
+    "COH.C.alpha.d.F3.g.F8",
+    "COH.C.alpha.d.F3.h.T3",
+    "COH.C.alpha.d.F3.i.C3",
+    "COH.C.alpha.d.F3.j.Cz",
+    "COH.C.alpha.d.F3.k.C4",
+    "COH.C.alpha.d.F3.l.T4",
+    "COH.C.alpha.d.F3.m.T5",
+    "COH.C.alpha.d.F3.n.P3",
+    "COH.C.alpha.d.F3.o.Pz",
+    "COH.C.alpha.d.F3.p.P4",
+    "COH.C.alpha.d.F3.q.T6",
+    "COH.C.alpha.d.F3.r.O1",
+    "COH.C.alpha.d.F3.s.O2",
+    "COH.C.alpha.e.Fz.f.F4",
+    "COH.C.alpha.e.Fz.g.F8",
+    "COH.C.alpha.e.Fz.h.T3",
+    "COH.C.alpha.e.Fz.i.C3",
+    "COH.C.alpha.e.Fz.j.Cz",
+    "COH.C.alpha.e.Fz.k.C4",
+    "COH.C.alpha.e.Fz.l.T4",
+    "COH.C.alpha.e.Fz.m.T5",
+    "COH.C.alpha.e.Fz.n.P3",
+    "COH.C.alpha.e.Fz.o.Pz",
+    "COH.C.alpha.e.Fz.p.P4",
+    "COH.C.alpha.e.Fz.q.T6",
+    "COH.C.alpha.e.Fz.r.O1",
+    "COH.C.alpha.e.Fz.s.O2",
+    "COH.C.alpha.f.F4.g.F8",
+    "COH.C.alpha.f.F4.h.T3",
+    "COH.C.alpha.f.F4.i.C3",
+    "COH.C.alpha.f.F4.j.Cz",
+    "COH.C.alpha.f.F4.k.C4",
+    "COH.C.alpha.f.F4.l.T4",
+    "COH.C.alpha.f.F4.m.T5",
+    "COH.C.alpha.f.F4.n.P3",
+    "COH.C.alpha.f.F4.o.Pz",
+    "COH.C.alpha.f.F4.p.P4",
+    "COH.C.alpha.f.F4.q.T6",
+    "COH.C.alpha.f.F4.r.O1",
+    "COH.C.alpha.f.F4.s.O2",
+    "COH.C.alpha.g.F8.h.T3",
+    "COH.C.alpha.g.F8.i.C3",
+    "COH.C.alpha.g.F8.j.Cz",
+    "COH.C.alpha.g.F8.k.C4",
+    "COH.C.alpha.g.F8.l.T4",
+    "COH.C.alpha.g.F8.m.T5",
+    "COH.C.alpha.g.F8.n.P3",
+    "COH.C.alpha.g.F8.o.Pz",
+    "COH.C.alpha.g.F8.p.P4",
+    "COH.C.alpha.g.F8.q.T6",
+    "COH.C.alpha.g.F8.r.O1",
+    "COH.C.alpha.g.F8.s.O2",
+    "COH.C.alpha.h.T3.i.C3",
+    "COH.C.alpha.h.T3.j.Cz",
+    "COH.C.alpha.h.T3.k.C4",
+    "COH.C.alpha.h.T3.l.T4",
+    "COH.C.alpha.h.T3.m.T5",
+    "COH.C.alpha.h.T3.n.P3",
+    "COH.C.alpha.h.T3.o.Pz",
+    "COH.C.alpha.h.T3.p.P4",
+    "COH.C.alpha.h.T3.q.T6",
+    "COH.C.alpha.h.T3.r.O1",
+    "COH.C.alpha.h.T3.s.O2",
+    "COH.C.alpha.i.C3.j.Cz",
+    "COH.C.alpha.i.C3.k.C4",
+    "COH.C.alpha.i.C3.l.T4",
+    "COH.C.alpha.i.C3.m.T5",
+    "COH.C.alpha.i.C3.n.P3",
+    "COH.C.alpha.i.C3.o.Pz",
+    "COH.C.alpha.i.C3.p.P4",
+    "COH.C.alpha.i.C3.q.T6",
+    "COH.C.alpha.i.C3.r.O1",
+    "COH.C.alpha.i.C3.s.O2",
+    "COH.C.alpha.j.Cz.k.C4",
+    "COH.C.alpha.j.Cz.l.T4",
+    "COH.C.alpha.j.Cz.m.T5",
+    "COH.C.alpha.j.Cz.n.P3",
+    "COH.C.alpha.j.Cz.o.Pz",
+    "COH.C.alpha.j.Cz.p.P4",
+    "COH.C.alpha.j.Cz.q.T6",
+    "COH.C.alpha.j.Cz.r.O1",
+    "COH.C.alpha.j.Cz.s.O2",
+    "COH.C.alpha.k.C4.l.T4",
+    "COH.C.alpha.k.C4.m.T5",
+    "COH.C.alpha.k.C4.n.P3",
+    "COH.C.alpha.k.C4.o.Pz",
+    "COH.C.alpha.k.C4.p.P4",
+    "COH.C.alpha.k.C4.q.T6",
+    "COH.C.alpha.k.C4.r.O1",
+    "COH.C.alpha.k.C4.s.O2",
+    "COH.C.alpha.l.T4.m.T5",
+    "COH.C.alpha.l.T4.n.P3",
+    "COH.C.alpha.l.T4.o.Pz",
+    "COH.C.alpha.l.T4.p.P4",
+    "COH.C.alpha.l.T4.q.T6",
+    "COH.C.alpha.l.T4.r.O1",
+    "COH.C.alpha.l.T4.s.O2",
+    "COH.C.alpha.m.T5.n.P3",
+    "COH.C.alpha.m.T5.o.Pz",
+    "COH.C.alpha.m.T5.p.P4",
+    "COH.C.alpha.m.T5.q.T6",
+    "COH.C.alpha.m.T5.r.O1",
+    "COH.C.alpha.m.T5.s.O2",
+    "COH.C.alpha.n.P3.o.Pz",
+    "COH.C.alpha.n.P3.p.P4",
+    "COH.C.alpha.n.P3.q.T6",
+    "COH.C.alpha.n.P3.r.O1",
+    "COH.C.alpha.n.P3.s.O2",
+    "COH.C.alpha.o.Pz.p.P4",
+    "COH.C.alpha.o.Pz.q.T6",
+    "COH.C.alpha.o.Pz.r.O1",
+    "COH.C.alpha.o.Pz.s.O2",
+    "COH.C.alpha.p.P4.q.T6",
+    "COH.C.alpha.p.P4.r.O1",
+    "COH.C.alpha.p.P4.s.O2",
+    "COH.C.alpha.q.T6.r.O1",
+    "COH.C.alpha.q.T6.s.O2",
+    "COH.C.alpha.r.O1.s.O2",
+    "COH.D.beta.a.FP1.b.FP2",
+    "COH.D.beta.a.FP1.c.F7",
+    "COH.D.beta.a.FP1.d.F3",
+    "COH.D.beta.a.FP1.e.Fz",
+    "COH.D.beta.a.FP1.f.F4",
+    "COH.D.beta.a.FP1.g.F8",
+    "COH.D.beta.a.FP1.h.T3",
+    "COH.D.beta.a.FP1.i.C3",
+    "COH.D.beta.a.FP1.j.Cz",
+    "COH.D.beta.a.FP1.k.C4",
+    "COH.D.beta.a.FP1.l.T4",
+    "COH.D.beta.a.FP1.m.T5",
+    "COH.D.beta.a.FP1.n.P3",
+    "COH.D.beta.a.FP1.o.Pz",
+    "COH.D.beta.a.FP1.p.P4",
+    "COH.D.beta.a.FP1.q.T6",
+    "COH.D.beta.a.FP1.r.O1",
+    "COH.D.beta.a.FP1.s.O2",
+    "COH.D.beta.b.FP2.c.F7",
+    "COH.D.beta.b.FP2.d.F3",
+    "COH.D.beta.b.FP2.e.Fz",
+    "COH.D.beta.b.FP2.f.F4",
+    "COH.D.beta.b.FP2.g.F8",
+    "COH.D.beta.b.FP2.h.T3",
+    "COH.D.beta.b.FP2.i.C3",
+    "COH.D.beta.b.FP2.j.Cz",
+    "COH.D.beta.b.FP2.k.C4",
+    "COH.D.beta.b.FP2.l.T4",
+    "COH.D.beta.b.FP2.m.T5",
+    "COH.D.beta.b.FP2.n.P3",
+    "COH.D.beta.b.FP2.o.Pz",
+    "COH.D.beta.b.FP2.p.P4",
+    "COH.D.beta.b.FP2.q.T6",
+    "COH.D.beta.b.FP2.r.O1",
+    "COH.D.beta.b.FP2.s.O2",
+    "COH.D.beta.c.F7.d.F3",
+    "COH.D.beta.c.F7.e.Fz",
+    "COH.D.beta.c.F7.f.F4",
+    "COH.D.beta.c.F7.g.F8",
+    "COH.D.beta.c.F7.h.T3",
+    "COH.D.beta.c.F7.i.C3",
+    "COH.D.beta.c.F7.j.Cz",
+    "COH.D.beta.c.F7.k.C4",
+    "COH.D.beta.c.F7.l.T4",
+    "COH.D.beta.c.F7.m.T5",
+    "COH.D.beta.c.F7.n.P3",
+    "COH.D.beta.c.F7.o.Pz",
+    "COH.D.beta.c.F7.p.P4",
+    "COH.D.beta.c.F7.q.T6",
+    "COH.D.beta.c.F7.r.O1",
+    "COH.D.beta.c.F7.s.O2",
+    "COH.D.beta.d.F3.e.Fz",
+    "COH.D.beta.d.F3.f.F4",
+    "COH.D.beta.d.F3.g.F8",
+    "COH.D.beta.d.F3.h.T3",
+    "COH.D.beta.d.F3.i.C3",
+    "COH.D.beta.d.F3.j.Cz",
+    "COH.D.beta.d.F3.k.C4",
+    "COH.D.beta.d.F3.l.T4",
+    "COH.D.beta.d.F3.m.T5",
+    "COH.D.beta.d.F3.n.P3",
+    "COH.D.beta.d.F3.o.Pz",
+    "COH.D.beta.d.F3.p.P4",
+    "COH.D.beta.d.F3.q.T6",
+    "COH.D.beta.d.F3.r.O1",
+    "COH.D.beta.d.F3.s.O2",
+    "COH.D.beta.e.Fz.f.F4",
+    "COH.D.beta.e.Fz.g.F8",
+    "COH.D.beta.e.Fz.h.T3",
+    "COH.D.beta.e.Fz.i.C3",
+    "COH.D.beta.e.Fz.j.Cz",
+    "COH.D.beta.e.Fz.k.C4",
+    "COH.D.beta.e.Fz.l.T4",
+    "COH.D.beta.e.Fz.m.T5",
+    "COH.D.beta.e.Fz.n.P3",
+    "COH.D.beta.e.Fz.o.Pz",
+    "COH.D.beta.e.Fz.p.P4",
+    "COH.D.beta.e.Fz.q.T6",
+    "COH.D.beta.e.Fz.r.O1",
+    "COH.D.beta.e.Fz.s.O2",
+    "COH.D.beta.f.F4.g.F8",
+    "COH.D.beta.f.F4.h.T3",
+    "COH.D.beta.f.F4.i.C3",
+    "COH.D.beta.f.F4.j.Cz",
+    "COH.D.beta.f.F4.k.C4",
+    "COH.D.beta.f.F4.l.T4",
+    "COH.D.beta.f.F4.m.T5",
+    "COH.D.beta.f.F4.n.P3",
+    "COH.D.beta.f.F4.o.Pz",
+    "COH.D.beta.f.F4.p.P4",
+    "COH.D.beta.f.F4.q.T6",
+    "COH.D.beta.f.F4.r.O1",
+    "COH.D.beta.f.F4.s.O2",
+    "COH.D.beta.g.F8.h.T3",
+    "COH.D.beta.g.F8.i.C3",
+    "COH.D.beta.g.F8.j.Cz",
+    "COH.D.beta.g.F8.k.C4",
+    "COH.D.beta.g.F8.l.T4",
+    "COH.D.beta.g.F8.m.T5",
+    "COH.D.beta.g.F8.n.P3",
+    "COH.D.beta.g.F8.o.Pz",
+    "COH.D.beta.g.F8.p.P4",
+    "COH.D.beta.g.F8.q.T6",
+    "COH.D.beta.g.F8.r.O1",
+    "COH.D.beta.g.F8.s.O2",
+    "COH.D.beta.h.T3.i.C3",
+    "COH.D.beta.h.T3.j.Cz",
+    "COH.D.beta.h.T3.k.C4",
+    "COH.D.beta.h.T3.l.T4",
+    "COH.D.beta.h.T3.m.T5",
+    "COH.D.beta.h.T3.n.P3",
+    "COH.D.beta.h.T3.o.Pz",
+    "COH.D.beta.h.T3.p.P4",
+    "COH.D.beta.h.T3.q.T6",
+    "COH.D.beta.h.T3.r.O1",
+    "COH.D.beta.h.T3.s.O2",
+    "COH.D.beta.i.C3.j.Cz",
+    "COH.D.beta.i.C3.k.C4",
+    "COH.D.beta.i.C3.l.T4",
+    "COH.D.beta.i.C3.m.T5",
+    "COH.D.beta.i.C3.n.P3",
+    "COH.D.beta.i.C3.o.Pz",
+    "COH.D.beta.i.C3.p.P4",
+    "COH.D.beta.i.C3.q.T6",
+    "COH.D.beta.i.C3.r.O1",
+    "COH.D.beta.i.C3.s.O2",
+    "COH.D.beta.j.Cz.k.C4",
+    "COH.D.beta.j.Cz.l.T4",
+    "COH.D.beta.j.Cz.m.T5",
+    "COH.D.beta.j.Cz.n.P3",
+    "COH.D.beta.j.Cz.o.Pz",
+    "COH.D.beta.j.Cz.p.P4",
+    "COH.D.beta.j.Cz.q.T6",
+    "COH.D.beta.j.Cz.r.O1",
+    "COH.D.beta.j.Cz.s.O2",
+    "COH.D.beta.k.C4.l.T4",
+    "COH.D.beta.k.C4.m.T5",
+    "COH.D.beta.k.C4.n.P3",
+    "COH.D.beta.k.C4.o.Pz",
+    "COH.D.beta.k.C4.p.P4",
+    "COH.D.beta.k.C4.q.T6",
+    "COH.D.beta.k.C4.r.O1",
+    "COH.D.beta.k.C4.s.O2",
+    "COH.D.beta.l.T4.m.T5",
+    "COH.D.beta.l.T4.n.P3",
+    "COH.D.beta.l.T4.o.Pz",
+    "COH.D.beta.l.T4.p.P4",
+    "COH.D.beta.l.T4.q.T6",
+    "COH.D.beta.l.T4.r.O1",
+    "COH.D.beta.l.T4.s.O2",
+    "COH.D.beta.m.T5.n.P3",
+    "COH.D.beta.m.T5.o.Pz",
+    "COH.D.beta.m.T5.p.P4",
+    "COH.D.beta.m.T5.q.T6",
+    "COH.D.beta.m.T5.r.O1",
+    "COH.D.beta.m.T5.s.O2",
+    "COH.D.beta.n.P3.o.Pz",
+    "COH.D.beta.n.P3.p.P4",
+    "COH.D.beta.n.P3.q.T6",
+    "COH.D.beta.n.P3.r.O1",
+    "COH.D.beta.n.P3.s.O2",
+    "COH.D.beta.o.Pz.p.P4",
+    "COH.D.beta.o.Pz.q.T6",
+    "COH.D.beta.o.Pz.r.O1",
+    "COH.D.beta.o.Pz.s.O2",
+    "COH.D.beta.p.P4.q.T6",
+    "COH.D.beta.p.P4.r.O1",
+    "COH.D.beta.p.P4.s.O2",
+    "COH.D.beta.q.T6.r.O1",
+    "COH.D.beta.q.T6.s.O2",
+    "COH.D.beta.r.O1.s.O2",
+    "COH.E.highbeta.a.FP1.b.FP2",
+    "COH.E.highbeta.a.FP1.c.F7",
+    "COH.E.highbeta.a.FP1.d.F3",
+    "COH.E.highbeta.a.FP1.e.Fz",
+    "COH.E.highbeta.a.FP1.f.F4",
+    "COH.E.highbeta.a.FP1.g.F8",
+    "COH.E.highbeta.a.FP1.h.T3",
+    "COH.E.highbeta.a.FP1.i.C3",
+    "COH.E.highbeta.a.FP1.j.Cz",
+    "COH.E.highbeta.a.FP1.k.C4",
+    "COH.E.highbeta.a.FP1.l.T4",
+    "COH.E.highbeta.a.FP1.m.T5",
+    "COH.E.highbeta.a.FP1.n.P3",
+    "COH.E.highbeta.a.FP1.o.Pz",
+    "COH.E.highbeta.a.FP1.p.P4",
+    "COH.E.highbeta.a.FP1.q.T6",
+    "COH.E.highbeta.a.FP1.r.O1",
+    "COH.E.highbeta.a.FP1.s.O2",
+    "COH.E.highbeta.b.FP2.c.F7",
+    "COH.E.highbeta.b.FP2.d.F3",
+    "COH.E.highbeta.b.FP2.e.Fz",
+    "COH.E.highbeta.b.FP2.f.F4",
+    "COH.E.highbeta.b.FP2.g.F8",
+    "COH.E.highbeta.b.FP2.h.T3",
+    "COH.E.highbeta.b.FP2.i.C3",
+    "COH.E.highbeta.b.FP2.j.Cz",
+    "COH.E.highbeta.b.FP2.k.C4",
+    "COH.E.highbeta.b.FP2.l.T4",
+    "COH.E.highbeta.b.FP2.m.T5",
+    "COH.E.highbeta.b.FP2.n.P3",
+    "COH.E.highbeta.b.FP2.o.Pz",
+    "COH.E.highbeta.b.FP2.p.P4",
+    "COH.E.highbeta.b.FP2.q.T6",
+    "COH.E.highbeta.b.FP2.r.O1",
+    "COH.E.highbeta.b.FP2.s.O2",
+    "COH.E.highbeta.c.F7.d.F3",
+    "COH.E.highbeta.c.F7.e.Fz",
+    "COH.E.highbeta.c.F7.f.F4",
+    "COH.E.highbeta.c.F7.g.F8",
+    "COH.E.highbeta.c.F7.h.T3",
+    "COH.E.highbeta.c.F7.i.C3",
+    "COH.E.highbeta.c.F7.j.Cz",
+    "COH.E.highbeta.c.F7.k.C4",
+    "COH.E.highbeta.c.F7.l.T4",
+    "COH.E.highbeta.c.F7.m.T5",
+    "COH.E.highbeta.c.F7.n.P3",
+    "COH.E.highbeta.c.F7.o.Pz",
+    "COH.E.highbeta.c.F7.p.P4",
+    "COH.E.highbeta.c.F7.q.T6",
+    "COH.E.highbeta.c.F7.r.O1",
+    "COH.E.highbeta.c.F7.s.O2",
+    "COH.E.highbeta.d.F3.e.Fz",
+    "COH.E.highbeta.d.F3.f.F4",
+    "COH.E.highbeta.d.F3.g.F8",
+    "COH.E.highbeta.d.F3.h.T3",
+    "COH.E.highbeta.d.F3.i.C3",
+    "COH.E.highbeta.d.F3.j.Cz",
+    "COH.E.highbeta.d.F3.k.C4",
+    "COH.E.highbeta.d.F3.l.T4",
+    "COH.E.highbeta.d.F3.m.T5",
+    "COH.E.highbeta.d.F3.n.P3",
+    "COH.E.highbeta.d.F3.o.Pz",
+    "COH.E.highbeta.d.F3.p.P4",
+    "COH.E.highbeta.d.F3.q.T6",
+    "COH.E.highbeta.d.F3.r.O1",
+    "COH.E.highbeta.d.F3.s.O2",
+    "COH.E.highbeta.e.Fz.f.F4",
+    "COH.E.highbeta.e.Fz.g.F8",
+    "COH.E.highbeta.e.Fz.h.T3",
+    "COH.E.highbeta.e.Fz.i.C3",
+    "COH.E.highbeta.e.Fz.j.Cz",
+    "COH.E.highbeta.e.Fz.k.C4",
+    "COH.E.highbeta.e.Fz.l.T4",
+    "COH.E.highbeta.e.Fz.m.T5",
+    "COH.E.highbeta.e.Fz.n.P3",
+    "COH.E.highbeta.e.Fz.o.Pz",
+    "COH.E.highbeta.e.Fz.p.P4",
+    "COH.E.highbeta.e.Fz.q.T6",
+    "COH.E.highbeta.e.Fz.r.O1",
+    "COH.E.highbeta.e.Fz.s.O2",
+    "COH.E.highbeta.f.F4.g.F8",
+    "COH.E.highbeta.f.F4.h.T3",
+    "COH.E.highbeta.f.F4.i.C3",
+    "COH.E.highbeta.f.F4.j.Cz",
+    "COH.E.highbeta.f.F4.k.C4",
+    "COH.E.highbeta.f.F4.l.T4",
+    "COH.E.highbeta.f.F4.m.T5",
+    "COH.E.highbeta.f.F4.n.P3",
+    "COH.E.highbeta.f.F4.o.Pz",
+    "COH.E.highbeta.f.F4.p.P4",
+    "COH.E.highbeta.f.F4.q.T6",
+    "COH.E.highbeta.f.F4.r.O1",
+    "COH.E.highbeta.f.F4.s.O2",
+    "COH.E.highbeta.g.F8.h.T3",
+    "COH.E.highbeta.g.F8.i.C3",
+    "COH.E.highbeta.g.F8.j.Cz",
+    "COH.E.highbeta.g.F8.k.C4",
+    "COH.E.highbeta.g.F8.l.T4",
+    "COH.E.highbeta.g.F8.m.T5",
+    "COH.E.highbeta.g.F8.n.P3",
+    "COH.E.highbeta.g.F8.o.Pz",
+    "COH.E.highbeta.g.F8.p.P4",
+    "COH.E.highbeta.g.F8.q.T6",
+    "COH.E.highbeta.g.F8.r.O1",
+    "COH.E.highbeta.g.F8.s.O2",
+    "COH.E.highbeta.h.T3.i.C3",
+    "COH.E.highbeta.h.T3.j.Cz",
+    "COH.E.highbeta.h.T3.k.C4",
+    "COH.E.highbeta.h.T3.l.T4",
+    "COH.E.highbeta.h.T3.m.T5",
+    "COH.E.highbeta.h.T3.n.P3",
+    "COH.E.highbeta.h.T3.o.Pz",
+    "COH.E.highbeta.h.T3.p.P4",
+    "COH.E.highbeta.h.T3.q.T6",
+    "COH.E.highbeta.h.T3.r.O1",
+    "COH.E.highbeta.h.T3.s.O2",
+    "COH.E.highbeta.i.C3.j.Cz",
+    "COH.E.highbeta.i.C3.k.C4",
+    "COH.E.highbeta.i.C3.l.T4",
+    "COH.E.highbeta.i.C3.m.T5",
+    "COH.E.highbeta.i.C3.n.P3",
+    "COH.E.highbeta.i.C3.o.Pz",
+    "COH.E.highbeta.i.C3.p.P4",
+    "COH.E.highbeta.i.C3.q.T6",
+    "COH.E.highbeta.i.C3.r.O1",
+    "COH.E.highbeta.i.C3.s.O2",
+    "COH.E.highbeta.j.Cz.k.C4",
+    "COH.E.highbeta.j.Cz.l.T4",
+    "COH.E.highbeta.j.Cz.m.T5",
+    "COH.E.highbeta.j.Cz.n.P3",
+    "COH.E.highbeta.j.Cz.o.Pz",
+    "COH.E.highbeta.j.Cz.p.P4",
+    "COH.E.highbeta.j.Cz.q.T6",
+    "COH.E.highbeta.j.Cz.r.O1",
+    "COH.E.highbeta.j.Cz.s.O2",
+    "COH.E.highbeta.k.C4.l.T4",
+    "COH.E.highbeta.k.C4.m.T5",
+    "COH.E.highbeta.k.C4.n.P3",
+    "COH.E.highbeta.k.C4.o.Pz",
+    "COH.E.highbeta.k.C4.p.P4",
+    "COH.E.highbeta.k.C4.q.T6",
+    "COH.E.highbeta.k.C4.r.O1",
+    "COH.E.highbeta.k.C4.s.O2",
+    "COH.E.highbeta.l.T4.m.T5",
+    "COH.E.highbeta.l.T4.n.P3",
+    "COH.E.highbeta.l.T4.o.Pz",
+    "COH.E.highbeta.l.T4.p.P4",
+    "COH.E.highbeta.l.T4.q.T6",
+    "COH.E.highbeta.l.T4.r.O1",
+    "COH.E.highbeta.l.T4.s.O2",
+    "COH.E.highbeta.m.T5.n.P3",
+    "COH.E.highbeta.m.T5.o.Pz",
+    "COH.E.highbeta.m.T5.p.P4",
+    "COH.E.highbeta.m.T5.q.T6",
+    "COH.E.highbeta.m.T5.r.O1",
+    "COH.E.highbeta.m.T5.s.O2",
+    "COH.E.highbeta.n.P3.o.Pz",
+    "COH.E.highbeta.n.P3.p.P4",
+    "COH.E.highbeta.n.P3.q.T6",
+    "COH.E.highbeta.n.P3.r.O1",
+    "COH.E.highbeta.n.P3.s.O2",
+    "COH.E.highbeta.o.Pz.p.P4",
+    "COH.E.highbeta.o.Pz.q.T6",
+    "COH.E.highbeta.o.Pz.r.O1",
+    "COH.E.highbeta.o.Pz.s.O2",
+    "COH.E.highbeta.p.P4.q.T6",
+    "COH.E.highbeta.p.P4.r.O1",
+    "COH.E.highbeta.p.P4.s.O2",
+    "COH.E.highbeta.q.T6.r.O1",
+    "COH.E.highbeta.q.T6.s.O2",
+    "COH.E.highbeta.r.O1.s.O2",
+    "COH.F.gamma.a.FP1.b.FP2",
+    "COH.F.gamma.a.FP1.c.F7",
+    "COH.F.gamma.a.FP1.d.F3",
+    "COH.F.gamma.a.FP1.e.Fz",
+    "COH.F.gamma.a.FP1.f.F4",
+    "COH.F.gamma.a.FP1.g.F8",
+    "COH.F.gamma.a.FP1.h.T3",
+    "COH.F.gamma.a.FP1.i.C3",
+    "COH.F.gamma.a.FP1.j.Cz",
+    "COH.F.gamma.a.FP1.k.C4",
+    "COH.F.gamma.a.FP1.l.T4",
+    "COH.F.gamma.a.FP1.m.T5",
+    "COH.F.gamma.a.FP1.n.P3",
+    "COH.F.gamma.a.FP1.o.Pz",
+    "COH.F.gamma.a.FP1.p.P4",
+    "COH.F.gamma.a.FP1.q.T6",
+    "COH.F.gamma.a.FP1.r.O1",
+    "COH.F.gamma.a.FP1.s.O2",
+    "COH.F.gamma.b.FP2.c.F7",
+    "COH.F.gamma.b.FP2.d.F3",
+    "COH.F.gamma.b.FP2.e.Fz",
+    "COH.F.gamma.b.FP2.f.F4",
+    "COH.F.gamma.b.FP2.g.F8",
+    "COH.F.gamma.b.FP2.h.T3",
+    "COH.F.gamma.b.FP2.i.C3",
+    "COH.F.gamma.b.FP2.j.Cz",
+    "COH.F.gamma.b.FP2.k.C4",
+    "COH.F.gamma.b.FP2.l.T4",
+    "COH.F.gamma.b.FP2.m.T5",
+    "COH.F.gamma.b.FP2.n.P3",
+    "COH.F.gamma.b.FP2.o.Pz",
+    "COH.F.gamma.b.FP2.p.P4",
+    "COH.F.gamma.b.FP2.q.T6",
+    "COH.F.gamma.b.FP2.r.O1",
+    "COH.F.gamma.b.FP2.s.O2",
+    "COH.F.gamma.c.F7.d.F3",
+    "COH.F.gamma.c.F7.e.Fz",
+    "COH.F.gamma.c.F7.f.F4",
+    "COH.F.gamma.c.F7.g.F8",
+    "COH.F.gamma.c.F7.h.T3",
+    "COH.F.gamma.c.F7.i.C3",
+    "COH.F.gamma.c.F7.j.Cz",
+    "COH.F.gamma.c.F7.k.C4",
+    "COH.F.gamma.c.F7.l.T4",
+    "COH.F.gamma.c.F7.m.T5",
+    "COH.F.gamma.c.F7.n.P3",
+    "COH.F.gamma.c.F7.o.Pz",
+    "COH.F.gamma.c.F7.p.P4",
+    "COH.F.gamma.c.F7.q.T6",
+    "COH.F.gamma.c.F7.r.O1",
+    "COH.F.gamma.c.F7.s.O2",
+    "COH.F.gamma.d.F3.e.Fz",
+    "COH.F.gamma.d.F3.f.F4",
+    "COH.F.gamma.d.F3.g.F8",
+    "COH.F.gamma.d.F3.h.T3",
+    "COH.F.gamma.d.F3.i.C3",
+    "COH.F.gamma.d.F3.j.Cz",
+    "COH.F.gamma.d.F3.k.C4",
+    "COH.F.gamma.d.F3.l.T4",
+    "COH.F.gamma.d.F3.m.T5",
+    "COH.F.gamma.d.F3.n.P3",
+    "COH.F.gamma.d.F3.o.Pz",
+    "COH.F.gamma.d.F3.p.P4",
+    "COH.F.gamma.d.F3.q.T6",
+    "COH.F.gamma.d.F3.r.O1",
+    "COH.F.gamma.d.F3.s.O2",
+    "COH.F.gamma.e.Fz.f.F4",
+    "COH.F.gamma.e.Fz.g.F8",
+    "COH.F.gamma.e.Fz.h.T3",
+    "COH.F.gamma.e.Fz.i.C3",
+    "COH.F.gamma.e.Fz.j.Cz",
+    "COH.F.gamma.e.Fz.k.C4",
+    "COH.F.gamma.e.Fz.l.T4",
+    "COH.F.gamma.e.Fz.m.T5",
+    "COH.F.gamma.e.Fz.n.P3",
+    "COH.F.gamma.e.Fz.o.Pz",
+    "COH.F.gamma.e.Fz.p.P4",
+    "COH.F.gamma.e.Fz.q.T6",
+    "COH.F.gamma.e.Fz.r.O1",
+    "COH.F.gamma.e.Fz.s.O2",
+    "COH.F.gamma.f.F4.g.F8",
+    "COH.F.gamma.f.F4.h.T3",
+    "COH.F.gamma.f.F4.i.C3",
+    "COH.F.gamma.f.F4.j.Cz",
+    "COH.F.gamma.f.F4.k.C4",
+    "COH.F.gamma.f.F4.l.T4",
+    "COH.F.gamma.f.F4.m.T5",
+    "COH.F.gamma.f.F4.n.P3",
+    "COH.F.gamma.f.F4.o.Pz",
+    "COH.F.gamma.f.F4.p.P4",
+    "COH.F.gamma.f.F4.q.T6",
+    "COH.F.gamma.f.F4.r.O1",
+    "COH.F.gamma.f.F4.s.O2",
+    "COH.F.gamma.g.F8.h.T3",
+    "COH.F.gamma.g.F8.i.C3",
+    "COH.F.gamma.g.F8.j.Cz",
+    "COH.F.gamma.g.F8.k.C4",
+    "COH.F.gamma.g.F8.l.T4",
+    "COH.F.gamma.g.F8.m.T5",
+    "COH.F.gamma.g.F8.n.P3",
+    "COH.F.gamma.g.F8.o.Pz",
+    "COH.F.gamma.g.F8.p.P4",
+    "COH.F.gamma.g.F8.q.T6",
+    "COH.F.gamma.g.F8.r.O1",
+    "COH.F.gamma.g.F8.s.O2",
+    "COH.F.gamma.h.T3.i.C3",
+    "COH.F.gamma.h.T3.j.Cz",
+    "COH.F.gamma.h.T3.k.C4",
+    "COH.F.gamma.h.T3.l.T4",
+    "COH.F.gamma.h.T3.m.T5",
+    "COH.F.gamma.h.T3.n.P3",
+    "COH.F.gamma.h.T3.o.Pz",
+    "COH.F.gamma.h.T3.p.P4",
+    "COH.F.gamma.h.T3.q.T6",
+    "COH.F.gamma.h.T3.r.O1",
+    "COH.F.gamma.h.T3.s.O2",
+    "COH.F.gamma.i.C3.j.Cz",
+    "COH.F.gamma.i.C3.k.C4",
+    "COH.F.gamma.i.C3.l.T4",
+    "COH.F.gamma.i.C3.m.T5",
+    "COH.F.gamma.i.C3.n.P3",
+    "COH.F.gamma.i.C3.o.Pz",
+    "COH.F.gamma.i.C3.p.P4",
+    "COH.F.gamma.i.C3.q.T6",
+    "COH.F.gamma.i.C3.r.O1",
+    "COH.F.gamma.i.C3.s.O2",
+    "COH.F.gamma.j.Cz.k.C4",
+    "COH.F.gamma.j.Cz.l.T4",
+    "COH.F.gamma.j.Cz.m.T5",
+    "COH.F.gamma.j.Cz.n.P3",
+    "COH.F.gamma.j.Cz.o.Pz",
+    "COH.F.gamma.j.Cz.p.P4",
+    "COH.F.gamma.j.Cz.q.T6",
+    "COH.F.gamma.j.Cz.r.O1",
+    "COH.F.gamma.j.Cz.s.O2",
+    "COH.F.gamma.k.C4.l.T4",
+    "COH.F.gamma.k.C4.m.T5",
+    "COH.F.gamma.k.C4.n.P3",
+    "COH.F.gamma.k.C4.o.Pz",
+    "COH.F.gamma.k.C4.p.P4",
+    "COH.F.gamma.k.C4.q.T6",
+    "COH.F.gamma.k.C4.r.O1",
+    "COH.F.gamma.k.C4.s.O2",
+    "COH.F.gamma.l.T4.m.T5",
+    "COH.F.gamma.l.T4.n.P3",
+    "COH.F.gamma.l.T4.o.Pz",
+    "COH.F.gamma.l.T4.p.P4",
+    "COH.F.gamma.l.T4.q.T6",
+    "COH.F.gamma.l.T4.r.O1",
+    "COH.F.gamma.l.T4.s.O2",
+    "COH.F.gamma.m.T5.n.P3",
+    "COH.F.gamma.m.T5.o.Pz",
+    "COH.F.gamma.m.T5.p.P4",
+    "COH.F.gamma.m.T5.q.T6",
+    "COH.F.gamma.m.T5.r.O1",
+    "COH.F.gamma.m.T5.s.O2",
+    "COH.F.gamma.n.P3.o.Pz",
+    "COH.F.gamma.n.P3.p.P4",
+    "COH.F.gamma.n.P3.q.T6",
+    "COH.F.gamma.n.P3.r.O1",
+    "COH.F.gamma.n.P3.s.O2",
+    "COH.F.gamma.o.Pz.p.P4",
+    "COH.F.gamma.o.Pz.q.T6",
+    "COH.F.gamma.o.Pz.r.O1",
+    "COH.F.gamma.o.Pz.s.O2",
+    "COH.F.gamma.p.P4.q.T6",
+    "COH.F.gamma.p.P4.r.O1",
+    "COH.F.gamma.p.P4.s.O2",
+    "COH.F.gamma.q.T6.r.O1",
+    "COH.F.gamma.q.T6.s.O2",
+    "COH.F.gamma.r.O1.s.O2"
+  ],
+  "best_model_key": "xgboost",
+  "comparison": [
+    {
+      "model_key": "xgboost",
+      "model_name": "XGBoost",
+      "cv_roc_auc": 0.791,
+      "cv_pr_auc": 0.7542,
+      "cv_accuracy": 0.7469,
+      "cv_precision": 0.6912,
+      "cv_recall": 0.7015,
+      "cv_specificity": 0.7789,
+      "cv_f1": 0.6963,
+      "brier_score": 0.1936,
+      "holdout_roc_auc": 0.7556,
+      "holdout_accuracy": 0.7576,
+      "holdout_f1": 0.6
+    },
+    {
+      "model_key": "stacking_ensemble",
+      "model_name": "Stacking Ensemble",
+      "cv_roc_auc": 0.7851,
+      "cv_pr_auc": 0.7465,
+      "cv_accuracy": 0.716,
+      "cv_precision": 0.6438,
+      "cv_recall": 0.7015,
+      "cv_specificity": 0.7263,
+      "cv_f1": 0.6714,
+      "brier_score": 0.19,
+      "holdout_roc_auc": 0.6278,
+      "holdout_accuracy": 0.6364,
+      "holdout_f1": 0.4545
+    },
+    {
+      "model_key": "svm",
+      "model_name": "Support Vector Machine",
+      "cv_roc_auc": 0.7668,
+      "cv_pr_auc": 0.7521,
+      "cv_accuracy": 0.7222,
+      "cv_precision": 0.6774,
+      "cv_recall": 0.6269,
+      "cv_specificity": 0.7895,
+      "cv_f1": 0.6512,
+      "brier_score": 0.1929,
+      "holdout_roc_auc": 0.5526,
+      "holdout_accuracy": 0.5152,
+      "holdout_f1": 0.3333
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "cv_roc_auc": 0.7618,
+      "cv_pr_auc": 0.7033,
+      "cv_accuracy": 0.7037,
+      "cv_precision": 0.661,
+      "cv_recall": 0.5821,
+      "cv_specificity": 0.7895,
+      "cv_f1": 0.619,
+      "brier_score": 0.194,
+      "holdout_roc_auc": 0.5677,
+      "holdout_accuracy": 0.5758,
+      "holdout_f1": 0.4167
+    },
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "cv_roc_auc": 0.7604,
+      "cv_pr_auc": 0.7064,
+      "cv_accuracy": 0.6975,
+      "cv_precision": 0.6286,
+      "cv_recall": 0.6567,
+      "cv_specificity": 0.7263,
+      "cv_f1": 0.6423,
+      "brier_score": 0.2046,
+      "holdout_roc_auc": 0.6729,
+      "holdout_accuracy": 0.6364,
+      "holdout_f1": 0.4545
+    },
+    {
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "cv_roc_auc": 0.717,
+      "cv_pr_auc": 0.6129,
+      "cv_accuracy": 0.6852,
+      "cv_precision": 0.6143,
+      "cv_recall": 0.6418,
+      "cv_specificity": 0.7158,
+      "cv_f1": 0.6277,
+      "brier_score": 0.2662,
+      "holdout_roc_auc": 0.6767,
+      "holdout_accuracy": 0.697,
+      "holdout_f1": 0.6154
+    }
+  ],
+  "roc_curves": {
+    "decision_tree": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.1579,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1684,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2842,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.2947,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.3579,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.4105,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.4211,
+        "tpr": 0.7463
+      },
+      {
+        "fpr": 0.5263,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "logistic_regression": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.2388
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.2388
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.3284
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.3284
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.3582
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3582
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.0737,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.0737,
+        "tpr": 0.3881
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.3881
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.4776
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.4776
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1579,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1579,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2421,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2421,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.2737,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.2737,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2842,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2842,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.3895,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.3895,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.4316,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.4316,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.7463
+      },
+      {
+        "fpr": 0.4632,
+        "tpr": 0.7463
+      },
+      {
+        "fpr": 0.4632,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.5158,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.5158,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.5368,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.5368,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.5579,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.5579,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.6105,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.6105,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.6526,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.6526,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.8105,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.8105,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8211,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8211,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9158,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9158,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "svm": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0149
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.2537
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.2537
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.2836
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.2836
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.3134
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.3134
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.3582
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3582
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4328
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.4328
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.4627
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.4627
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.5075
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.5075
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.5672
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.5672
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2105,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2105,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.6418
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.3158,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.3158,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.4211,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.4211,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.6,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.6,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.6211,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.6211,
+        "tpr": 0.8657
+      },
+      {
+        "fpr": 0.6632,
+        "tpr": 0.8657
+      },
+      {
+        "fpr": 0.6632,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.6947,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.6947,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7053,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7053,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.7579,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.7579,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9263,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9263,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9895,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9895,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "random_forest": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0149
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0448
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.0448
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.1194
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.1194
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.1343
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.1343
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.209
+      },
+      {
+        "fpr": 0.0421,
+        "tpr": 0.209
+      },
+      {
+        "fpr": 0.0421,
+        "tpr": 0.2537
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.2537
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.4328
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4328
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4478
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.4478
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.4925
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.4925
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.5075
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5075
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.2842,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.2842,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.3158,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.3158,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.7463
+      },
+      {
+        "fpr": 0.3895,
+        "tpr": 0.7463
+      },
+      {
+        "fpr": 0.3895,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4211,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4211,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4421,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4421,
+        "tpr": 0.8209
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.8209
+      },
+      {
+        "fpr": 0.4737,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.4947,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.4947,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.5684,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.5684,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.5895,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.5895,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.7053,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.7053,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.8421,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.8421,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8526,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8526,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9895,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9895,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "xgboost": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0149
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.2239
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.2239
+      },
+      {
+        "fpr": 0.0211,
+        "tpr": 0.2687
+      },
+      {
+        "fpr": 0.0421,
+        "tpr": 0.2687
+      },
+      {
+        "fpr": 0.0421,
+        "tpr": 0.3134
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3134
+      },
+      {
+        "fpr": 0.0632,
+        "tpr": 0.3284
+      },
+      {
+        "fpr": 0.0737,
+        "tpr": 0.3284
+      },
+      {
+        "fpr": 0.0737,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.3731
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.1158,
+        "tpr": 0.4627
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.4627
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1368,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1474,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.1579,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.1579,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.6119
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.2526,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.2526,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.3263,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4,
+        "tpr": 0.8209
+      },
+      {
+        "fpr": 0.4105,
+        "tpr": 0.8209
+      },
+      {
+        "fpr": 0.4105,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4316,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4316,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.4421,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.4421,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.5895,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.5895,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7263,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7263,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.9263,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.9263,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9789,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.9789,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "stacking_ensemble": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0149
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0597
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.0597
+      },
+      {
+        "fpr": 0.0105,
+        "tpr": 0.2239
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.2239
+      },
+      {
+        "fpr": 0.0316,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.4179
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.4478
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4478
+      },
+      {
+        "fpr": 0.0842,
+        "tpr": 0.4776
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.4776
+      },
+      {
+        "fpr": 0.0947,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.5224
+      },
+      {
+        "fpr": 0.1053,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.5373
+      },
+      {
+        "fpr": 0.1263,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1684,
+        "tpr": 0.5522
+      },
+      {
+        "fpr": 0.1684,
+        "tpr": 0.5672
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.5672
+      },
+      {
+        "fpr": 0.1789,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.5821
+      },
+      {
+        "fpr": 0.1895,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2105,
+        "tpr": 0.597
+      },
+      {
+        "fpr": 0.2105,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6269
+      },
+      {
+        "fpr": 0.2211,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2421,
+        "tpr": 0.6567
+      },
+      {
+        "fpr": 0.2421,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.6716
+      },
+      {
+        "fpr": 0.2632,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.2737,
+        "tpr": 0.6866
+      },
+      {
+        "fpr": 0.2737,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.2947,
+        "tpr": 0.7015
+      },
+      {
+        "fpr": 0.2947,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.7164
+      },
+      {
+        "fpr": 0.3053,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.7313
+      },
+      {
+        "fpr": 0.3474,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.7612
+      },
+      {
+        "fpr": 0.3789,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.7761
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4632,
+        "tpr": 0.791
+      },
+      {
+        "fpr": 0.4632,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.806
+      },
+      {
+        "fpr": 0.4842,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4947,
+        "tpr": 0.8358
+      },
+      {
+        "fpr": 0.4947,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.5053,
+        "tpr": 0.8507
+      },
+      {
+        "fpr": 0.5053,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.6,
+        "tpr": 0.8806
+      },
+      {
+        "fpr": 0.6,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.6105,
+        "tpr": 0.8955
+      },
+      {
+        "fpr": 0.6105,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.6316,
+        "tpr": 0.9104
+      },
+      {
+        "fpr": 0.6316,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.6421,
+        "tpr": 0.9254
+      },
+      {
+        "fpr": 0.6421,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9403
+      },
+      {
+        "fpr": 0.7158,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8105,
+        "tpr": 0.9552
+      },
+      {
+        "fpr": 0.8105,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.8632,
+        "tpr": 0.9701
+      },
+      {
+        "fpr": 0.8632,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9684,
+        "tpr": 0.9851
+      },
+      {
+        "fpr": 0.9684,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "calibration_curves": {
+    "decision_tree": [
+      {
+        "predicted": 0.0,
+        "observed": 0.2241
+      },
+      {
+        "predicted": 0.0479,
+        "observed": 0.2857
+      },
+      {
+        "predicted": 0.3746,
+        "observed": 0.4
+      },
+      {
+        "predicted": 0.9343,
+        "observed": 0.6154
+      }
+    ],
+    "logistic_regression": [
+      {
+        "predicted": 0.0376,
+        "observed": 0.1667
+      },
+      {
+        "predicted": 0.1187,
+        "observed": 0.1304
+      },
+      {
+        "predicted": 0.288,
+        "observed": 0.4783
+      },
+      {
+        "predicted": 0.4283,
+        "observed": 0.2609
+      },
+      {
+        "predicted": 0.6116,
+        "observed": 0.3478
+      },
+      {
+        "predicted": 0.7984,
+        "observed": 0.6087
+      },
+      {
+        "predicted": 0.9619,
+        "observed": 0.913
+      }
+    ],
+    "svm": [
+      {
+        "predicted": 0.079,
+        "observed": 0.0833
+      },
+      {
+        "predicted": 0.1793,
+        "observed": 0.3478
+      },
+      {
+        "predicted": 0.2741,
+        "observed": 0.2609
+      },
+      {
+        "predicted": 0.3997,
+        "observed": 0.3043
+      },
+      {
+        "predicted": 0.5472,
+        "observed": 0.4091
+      },
+      {
+        "predicted": 0.7038,
+        "observed": 0.5833
+      },
+      {
+        "predicted": 0.8036,
+        "observed": 0.913
+      }
+    ],
+    "random_forest": [
+      {
+        "predicted": 0.1228,
+        "observed": 0.1667
+      },
+      {
+        "predicted": 0.2501,
+        "observed": 0.1304
+      },
+      {
+        "predicted": 0.3564,
+        "observed": 0.3478
+      },
+      {
+        "predicted": 0.4279,
+        "observed": 0.4348
+      },
+      {
+        "predicted": 0.5137,
+        "observed": 0.3636
+      },
+      {
+        "predicted": 0.6551,
+        "observed": 0.6667
+      },
+      {
+        "predicted": 0.8165,
+        "observed": 0.7826
+      }
+    ],
+    "xgboost": [
+      {
+        "predicted": 0.0171,
+        "observed": 0.125
+      },
+      {
+        "predicted": 0.0598,
+        "observed": 0.1739
+      },
+      {
+        "predicted": 0.1302,
+        "observed": 0.2609
+      },
+      {
+        "predicted": 0.3584,
+        "observed": 0.3043
+      },
+      {
+        "predicted": 0.6424,
+        "observed": 0.5455
+      },
+      {
+        "predicted": 0.8535,
+        "observed": 0.6667
+      },
+      {
+        "predicted": 0.959,
+        "observed": 0.8261
+      }
+    ],
+    "stacking_ensemble": [
+      {
+        "predicted": 0.1521,
+        "observed": 0.125
+      },
+      {
+        "predicted": 0.2078,
+        "observed": 0.2174
+      },
+      {
+        "predicted": 0.3067,
+        "observed": 0.3043
+      },
+      {
+        "predicted": 0.4426,
+        "observed": 0.3043
+      },
+      {
+        "predicted": 0.6246,
+        "observed": 0.4091
+      },
+      {
+        "predicted": 0.7617,
+        "observed": 0.6667
+      },
+      {
+        "predicted": 0.8555,
+        "observed": 0.8696
+      }
+    ]
+  },
+  "confusion_matrices": {
+    "decision_tree": {
+      "tn": 68,
+      "fp": 27,
+      "fn": 24,
+      "tp": 43,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    },
+    "logistic_regression": {
+      "tn": 69,
+      "fp": 26,
+      "fn": 23,
+      "tp": 44,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    },
+    "svm": {
+      "tn": 75,
+      "fp": 20,
+      "fn": 25,
+      "tp": 42,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    },
+    "random_forest": {
+      "tn": 75,
+      "fp": 20,
+      "fn": 28,
+      "tp": 39,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    },
+    "xgboost": {
+      "tn": 74,
+      "fp": 21,
+      "fn": 20,
+      "tp": 47,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    },
+    "stacking_ensemble": {
+      "tn": 69,
+      "fp": 26,
+      "fn": 20,
+      "tp": 47,
+      "labels": [
+        "Healthy control",
+        "Bipolar disorder"
+      ]
+    }
+  },
+  "global_shap": {
+    "explainer": "SHAP TreeExplainer (XGBoost) + Stacking Meta-Weights",
+    "base_value": 0.1493,
+    "top_features": [
+      {
+        "feature": "IQ",
+        "feature_type": "Demographic",
+        "mean_abs_shap": 1.26937,
+        "mean_signed_shap": -0.09823,
+        "direction_corr": -0.83,
+        "interpretation": "Higher values lower Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.r.O1",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.41588,
+        "mean_signed_shap": -0.10014,
+        "direction_corr": 0.775,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "age",
+        "feature_type": "Demographic",
+        "mean_abs_shap": 0.3755,
+        "mean_signed_shap": -0.07858,
+        "direction_corr": 0.545,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.A.delta.h.T3",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.26933,
+        "mean_signed_shap": -0.07603,
+        "direction_corr": -0.463,
+        "interpretation": "Higher values lower Bipolar risk"
+      },
+      {
+        "feature": "COH.C.alpha.c.F7.i.C3",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.24106,
+        "mean_signed_shap": -0.0543,
+        "direction_corr": -0.855,
+        "interpretation": "Higher values lower Bipolar risk"
+      },
+      {
+        "feature": "COH.D.beta.d.F3.p.P4",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.21859,
+        "mean_signed_shap": -0.01613,
+        "direction_corr": 0.633,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.o.Pz",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.19992,
+        "mean_signed_shap": -0.03399,
+        "direction_corr": 0.581,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "COH.C.alpha.o.Pz.p.P4",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.18623,
+        "mean_signed_shap": -0.02221,
+        "direction_corr": 0.688,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "COH.C.alpha.n.P3.p.P4",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.15853,
+        "mean_signed_shap": -0.01773,
+        "direction_corr": 0.818,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.l.T4",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.14958,
+        "mean_signed_shap": -0.02363,
+        "direction_corr": 0.761,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.h.T3",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.14748,
+        "mean_signed_shap": -0.02504,
+        "direction_corr": 0.755,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.g.F8",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.14356,
+        "mean_signed_shap": -0.01635,
+        "direction_corr": 0.816,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "COH.A.delta.l.T4.n.P3",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.13691,
+        "mean_signed_shap": -0.01988,
+        "direction_corr": 0.695,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "COH.C.alpha.i.C3.p.P4",
+        "feature_type": "COH Connectivity",
+        "mean_abs_shap": 0.13595,
+        "mean_signed_shap": -0.00131,
+        "direction_corr": 0.823,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.d.F3",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.13088,
+        "mean_signed_shap": 0.00332,
+        "direction_corr": 0.696,
+        "interpretation": "Higher values elevate Bipolar risk"
+      },
+      {
+        "feature": "AB.D.beta.n.P3",
+        "feature_type": "AB Band Power",
+        "mean_abs_shap": 0.11782,
+        "mean_signed_shap": -0.01157,
+        "direction_corr": 0.82,
+        "interpretation": "Higher values elevate Bipolar risk"
+      }
+    ],
+    "stacking_meta_weights": [
+      {
+        "base_model": "LR",
+        "meta_weight": 1.1782
+      },
+      {
+        "base_model": "SVM",
+        "meta_weight": 1.17
+      },
+      {
+        "base_model": "RF",
+        "meta_weight": 0.1759
+      },
+      {
+        "base_model": "XGB",
+        "meta_weight": 1.7244
+      }
+    ]
+  }
+}
