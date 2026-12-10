@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, BrainCircuit, ClipboardCheck, FileText, ShieldAlert, Sparkles } from 'lucide-react';
+import { Activity, CheckCircle2, ShieldAlert, Stethoscope } from 'lucide-react';
 import { api } from '../api/client';
 
 const DEMO_ACCOUNTS = [
@@ -116,62 +116,137 @@ export default function AuthPage({ onAuthenticated }) {
     <div className="flex min-h-screen flex-col justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-indigo-50/60 px-4 py-10">
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-200/70 lg:grid-cols-12">
         {/* Left Clinical Context Column */}
-        <div className="flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-8 text-slate-100 lg:col-span-6 lg:p-10">
+        <div className="flex flex-col justify-between bg-slate-950 p-8 text-slate-100 lg:col-span-6 lg:p-10">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-[11px] font-medium text-indigo-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              Clinical Bipolar Screening Platform
+            <div className="flex items-center gap-2.5 text-xs font-semibold text-indigo-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/20 ring-1 ring-indigo-400/30">
+                <Stethoscope className="h-4 w-4 text-indigo-300" />
+              </span>
+              <div>
+                <div className="text-sm font-bold tracking-tight text-white">MindCare Clinical Portal</div>
+                <div className="text-[11px] font-normal text-slate-400">Neuropsychiatry &amp; Mood Assessment</div>
+              </div>
             </div>
-            <h1 className="mt-5 text-3xl font-bold tracking-tight text-white">
-              MindCare AI
+
+            <h1 className="mt-6 text-2xl font-bold leading-snug tracking-tight text-white">
+              Structured bipolar screening, backed by EEG &amp; longitudinal care.
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-              An explainable clinical decision-support workstation uniting EEG-based screening insights, MDQ symptom
-              assessments, daily mood tracking, and clinician-reviewed reporting.
+            <p className="mt-2 text-xs leading-relaxed text-slate-300">
+              Built for outpatient psychiatry teams and patients to review resting-state EEG findings alongside symptom
+              history and daily sleep-mood records.
             </p>
 
-            <div className="mt-8 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-              {[
-                {
-                  icon: BrainCircuit,
-                  title: 'EEG-Assisted Screening',
-                  desc: 'Rapid probability scoring with clear factor explanations',
-                },
-                {
-                  icon: ClipboardCheck,
-                  title: 'MDQ Symptom Screen',
-                  desc: 'Structured 13-domain bipolar screening questionnaire',
-                },
-                {
-                  icon: Activity,
-                  title: 'Mood & Sleep Journal',
-                  desc: 'Longitudinal daily check-ins with trend alerts',
-                },
-                {
-                  icon: FileText,
-                  title: 'Clinician Review',
-                  desc: 'Sign-off workflow and printable clinical summaries',
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
-                    <div className="flex items-center gap-2 font-semibold text-indigo-300">
-                      <Icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-300">{item.desc}</p>
+            {/* Clinical EEG Trace & Screening Preview Card */}
+            <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
+                  <Activity className="h-3.5 w-3.5 text-emerald-400" />
+                  Resting-State EEG Reference Trace
+                </span>
+                <span className="font-mono text-[10px] text-slate-400">10–20 Montage • 25 mm/s</span>
+              </div>
+
+              <svg viewBox="0 0 360 112" className="mt-3 w-full rounded-xl border border-slate-800 bg-slate-950/90">
+                {/* Subtle clinical gridlines */}
+                <g stroke="#1e293b" strokeWidth="0.7">
+                  <line x1="0" y1="28" x2="360" y2="28" />
+                  <line x1="0" y1="56" x2="360" y2="56" />
+                  <line x1="0" y1="84" x2="360" y2="84" />
+                  <line x1="72" y1="0" x2="72" y2="112" />
+                  <line x1="144" y1="0" x2="144" y2="112" />
+                  <line x1="216" y1="0" x2="216" y2="112" />
+                  <line x1="288" y1="0" x2="288" y2="112" />
+                </g>
+
+                {/* Channel labels */}
+                <text x="8" y="25" className="fill-slate-400 font-mono text-[8px]">F3–Fz</text>
+                <text x="8" y="55" className="fill-slate-400 font-mono text-[8px]">Cz</text>
+                <text x="8" y="85" className="fill-slate-400 font-mono text-[8px]">Pz–O1</text>
+
+                {/* Channel 1: Frontal */}
+                <path
+                  d="M42 26 Q50 18 58 26 T74 26 Q82 14 90 27 T106 25 Q114 34 122 24 T138 26 Q146 17 154 27 T170 25 Q178 33 186 24 T202 27 Q210 16 218 26 T234 25 Q242 35 250 25 T266 26 Q274 18 282 27 T298 25 Q306 32 314 25 T330 26 T352 25"
+                  fill="none"
+                  stroke="#818cf8"
+                  strokeWidth="1.4"
+                />
+                {/* Channel 2: Central */}
+                <path
+                  d="M42 56 Q48 49 54 56 T66 56 Q72 64 78 55 T90 56 Q96 47 102 57 T114 55 Q120 63 126 56 T138 55 Q144 48 150 56 T162 56 Q168 65 174 55 T186 57 Q192 49 198 56 T210 55 Q216 62 222 56 T234 55 Q240 48 246 57 T258 55 Q264 63 270 56 T282 55 Q288 49 294 56 T306 56 Q312 63 318 55 T330 56 T352 56"
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="1.4"
+                />
+                {/* Channel 3: Posterior Alpha */}
+                <path
+                  d="M42 84 Q47 73 52 84 T62 84 Q67 74 72 84 T82 84 Q87 72 92 84 T102 84 Q107 75 112 84 T122 84 Q127 72 132 84 T142 84 Q147 74 152 84 T162 84 Q167 72 172 84 T182 84 Q187 75 192 84 T202 84 Q207 73 212 84 T222 84 Q227 75 232 84 T242 84 Q247 73 252 84 T262 84 Q267 75 272 84 T282 84 Q287 73 292 84 T302 84 Q307 74 312 84 T322 84 Q327 73 332 84 T342 84 T352 84"
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="1.4"
+                />
+
+                {/* Calibration marker */}
+                <path d="M338 97 L338 105 L350 105" fill="none" stroke="#94a3b8" strokeWidth="1" />
+                <text x="307" y="104" className="fill-slate-400 font-mono text-[7px]">50 µV</text>
+              </svg>
+
+              <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
+                <div className="rounded-lg bg-slate-950/70 px-2.5 py-2">
+                  <div className="text-slate-400">MDQ Screen</div>
+                  <div className="mt-0.5 font-semibold text-white">13 Domains</div>
+                </div>
+                <div className="rounded-lg bg-slate-950/70 px-2.5 py-2">
+                  <div className="text-slate-400">Mood &amp; Sleep</div>
+                  <div className="mt-0.5 font-semibold text-white">Daily Trends</div>
+                </div>
+                <div className="rounded-lg bg-slate-950/70 px-2.5 py-2">
+                  <div className="text-slate-400">Care Output</div>
+                  <div className="mt-0.5 font-semibold text-emerald-300">PDF Report</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Informative Care Steps / Role Guide */}
+            <div className="mt-5 space-y-2.5 text-xs">
+              {mode === 'register' ? (
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                    Account Role Guide
                   </div>
-                );
-              })}
+                  <ul className="mt-2 space-y-1.5 text-[11px] text-slate-300">
+                    <li>
+                      <strong className="text-white">Clinician:</strong> Manage patients, sign off EEG screenings, and print clinical summaries.
+                    </li>
+                    <li>
+                      <strong className="text-white">Researcher:</strong> Explore biomarker projections, classifier benchmarks, and SHAP drivers.
+                    </li>
+                    <li>
+                      <strong className="text-white">Patient:</strong> Log daily mood &amp; sleep check-ins and complete MDQ self-assessments.
+                    </li>
+                  </ul>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {[
+                    'Upload or select a resting-state EEG recording to review differential risk factors.',
+                    'Pair EEG screening scores with MDQ symptom history and 7-day sleep-mood patterns.',
+                    'Record clinician notes and export structured printable reports for follow-up visits.',
+                  ].map((line) => (
+                    <div key={line} className="flex items-start gap-2 text-[11px] text-slate-300">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <span>{line}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="mt-8 flex items-start gap-2.5 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3.5 text-[11px] leading-relaxed text-amber-100">
+          <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-100">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
             <span>
-              Decision-support screening prototype designed to assist qualified clinicians. It does not replace formal
-              psychiatric or medical diagnosis.
+              For clinical decision support only. Findings must be interpreted alongside formal evaluation by a qualified
+              psychiatrist or neurologist.
             </span>
           </div>
         </div>
