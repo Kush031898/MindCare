@@ -103,7 +103,13 @@ export default function AuthPage({ onAuthenticated }) {
       const res =
         mode === 'login'
           ? await api.login(email, password)
-          : await api.register({ full_name: fullName, email, password, role, department });
+          : await api.register({
+              full_name: fullName,
+              email,
+              password,
+              role,
+              department: role === 'patient' ? null : department,
+            });
       onAuthenticated(res);
     } catch (err) {
       setError(err.message);
@@ -289,7 +295,7 @@ export default function AuthPage({ onAuthenticated }) {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Dr. Vikram Menon"
+                    placeholder={role === 'patient' ? 'Meera Deshmukh' : 'Dr. Vikram Menon'}
                     className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 focus:outline-none"
                   />
                 </div>
@@ -298,7 +304,13 @@ export default function AuthPage({ onAuthenticated }) {
                     <label className="block text-xs font-medium text-slate-700">Role</label>
                     <select
                       value={role}
-                      onChange={(e) => setRole(e.target.value)}
+                      onChange={(e) => {
+                        const nextRole = e.target.value;
+                        setRole(nextRole);
+                        if (nextRole !== 'patient' && !department) {
+                          setDepartment('Neuropsychiatry Unit');
+                        }
+                      }}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 focus:outline-none"
                     >
                       <option value="clinician">Clinician</option>
@@ -307,11 +319,18 @@ export default function AuthPage({ onAuthenticated }) {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700">Department</label>
+                    <label className="block text-xs font-medium text-slate-700">
+                      Department{' '}
+                      {role === 'patient' && (
+                        <span className="font-normal text-slate-400">(Disabled for patients)</span>
+                      )}
+                    </label>
                     <input
-                      value={department}
+                      disabled={role === 'patient'}
+                      value={role === 'patient' ? '' : department}
                       onChange={(e) => setDepartment(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 focus:outline-none"
+                      placeholder={role === 'patient' ? 'Not applicable' : 'Neuropsychiatry Unit'}
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
                     />
                   </div>
                 </div>

@@ -148,7 +148,8 @@ def register():
     raw_email = str(data.get("email", ""))
     password = str(data.get("password", ""))
     requested_role = str(data.get("role", "patient")).strip().lower()
-    department = str(data.get("department", "")).strip() or "Neuropsychiatry Unit"
+    role = requested_role if requested_role in ("clinician", "researcher", "patient") else "patient"
+    department = None if role == "patient" else (str(data.get("department") or "").strip() or "Neuropsychiatry Unit")
 
     if len(full_name) < 2:
         return jsonify({"error": "Full name must be at least 2 characters."}), 400
@@ -161,8 +162,6 @@ def register():
         return jsonify({
             "error": "Password must be at least 6 characters and include both a letter and a number."
         }), 400
-
-    role = requested_role if requested_role in ("clinician", "researcher", "patient") else "patient"
 
     users_col = db.get_collection("users")
     if users_col.find_one({"email": email}, {"_id": 1}):

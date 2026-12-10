@@ -175,10 +175,12 @@ class MindCareIntegrationTests(unittest.TestCase):
                 "email": "test.fallback2026@gmail.com",
                 "password": "Password123",
                 "role": "admin",
+                "department": "Neuropsychiatry Unit",
             },
         )
         self.assertEqual(reg_fallback.status_code, 201)
         self.assertEqual(reg_fallback.get_json()["user"]["role"], "patient")
+        self.assertIsNone(reg_fallback.get_json()["user"]["department"])
 
         # Strict email / Gmail & DNS MX validation guards (blocks false/fake/typo/disposable emails)
         for bad_email in (
