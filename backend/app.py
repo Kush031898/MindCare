@@ -60,6 +60,20 @@ def create_app(pretrain_on_start: bool = True) -> Flask:
     return app
 
 
+def _warmup_ml_in_background() -> None:
+    """Preload heavy ML/SHAP libraries in background after Flask starts serving."""
+    try:
+        import pandas  # noqa: F401
+        import sklearn  # noqa: F401
+        import xgboost  # noqa: F401
+        import shap  # noqa: F401
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
+    import threading
+
     application = create_app(pretrain_on_start=True)
+    threading.Thread(target=_warmup_ml_in_background, daemon=True).start()
     application.run(host="127.0.0.1", port=5000, debug=False)

@@ -7,14 +7,10 @@ import io
 import uuid
 
 from flask import Blueprint, g, jsonify, request
-import pandas as pd
 
 import db
 from auth import auth_required
-from ml.dataset_engineering import clean_feature_matrix, load_raw_dataframe, load_task_dataset
-from ml.eeg_analysis import compute_row_band_summary
-from ml.explainability import explain_single_prediction
-from ml.train_models import MODEL_SPECS, load_trained_pipeline
+from ml.train_models import MODEL_SPECS
 
 screening_bp = Blueprint("screenings", __name__, url_prefix="/api/screenings")
 
@@ -45,6 +41,9 @@ def _risk_from_prob(prob: float, task: str = "bipolar_vs_healthy") -> tuple[str,
 @auth_required()
 def list_cohort_samples():
     """Return representative BRMH EEG recordings across cohorts for interactive screening."""
+    import pandas as pd
+    from ml.dataset_engineering import load_raw_dataframe
+
     df = load_raw_dataframe()
     specific = df["specific.disorder"].astype(str).str.strip()
 
@@ -86,6 +85,12 @@ def list_cohort_samples():
 @auth_required()
 def run_screening():
     """Run ML screening + all-model consensus + local SHAP explanation + persist to DB."""
+    import pandas as pd
+    from ml.dataset_engineering import clean_feature_matrix, load_raw_dataframe, load_task_dataset
+    from ml.eeg_analysis import compute_row_band_summary
+    from ml.explainability import explain_single_prediction
+    from ml.train_models import load_trained_pipeline
+
     data = request.get_json(silent=True) or {}
     task = str(data.get("task", "bipolar_vs_healthy")).strip()
     if task not in ("bipolar_vs_healthy", "bipolar_vs_depression", "bipolar_vs_all"):

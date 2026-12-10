@@ -9,11 +9,7 @@ from flask import Blueprint, g, jsonify, request
 
 import db
 from auth import auth_required
-from ml.connectivity_analysis import compute_coherence_analysis
-from ml.dataset_engineering import compute_eda_summary
-from ml.eeg_analysis import compute_band_power_analysis
-from ml.feature_engineering import compute_feature_and_pca_analysis
-from ml.train_models import load_or_train_suite, train_and_evaluate_suite
+from ml.train_models import load_or_train_suite
 
 analytics_bp = Blueprint("analytics", __name__, url_prefix="/api")
 
@@ -34,21 +30,29 @@ def _parse_bool(val, default: bool = False) -> bool:
 
 @lru_cache(maxsize=4)
 def _cached_eda():
+    from ml.dataset_engineering import compute_eda_summary
+
     return compute_eda_summary()
 
 
 @lru_cache(maxsize=12)
 def _cached_band_power(sample_id: str):
+    from ml.eeg_analysis import compute_band_power_analysis
+
     return compute_band_power_analysis(sample_id=sample_id or None)
 
 
 @lru_cache(maxsize=18)
 def _cached_coherence(band_key: str, sample_id: str):
+    from ml.connectivity_analysis import compute_coherence_analysis
+
     return compute_coherence_analysis(band_key=band_key, sample_id=sample_id or None)
 
 
 @lru_cache(maxsize=12)
 def _cached_pca(task: str, eeg_only: bool, top_k: int):
+    from ml.feature_engineering import compute_feature_and_pca_analysis
+
     return compute_feature_and_pca_analysis(task=task, eeg_only=eeg_only, top_k=top_k)
 
 
@@ -197,6 +201,8 @@ def _retrain_worker(task: str, eeg_only: bool, k_features: int) -> None:
     """Background thread target for model retraining."""
     global _retrain_status
     try:
+        from ml.train_models import train_and_evaluate_suite
+
         train_and_evaluate_suite(task=task, eeg_only=eeg_only, k_features=k_features)
         with _retrain_lock:
             _retrain_status = {"status": "completed", "task": task, "eeg_only": eeg_only, "error": None}

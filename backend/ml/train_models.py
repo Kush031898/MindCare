@@ -4,36 +4,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
-
-import joblib
-import numpy as np
-from sklearn.calibration import CalibratedClassifierCV, calibration_curve
-from sklearn.ensemble import RandomForestClassifier, StackingClassifier
-from sklearn.feature_selection import SelectKBest, f_classif
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score,
-    average_precision_score,
-    brier_score_loss,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
-    roc_auc_score,
-    roc_curve,
-)
-from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
-from sklearn.tree import DecisionTreeClassifier
-from xgboost import XGBClassifier
+from typing import TYPE_CHECKING, Any
 
 from config import MODELS_DIR
-from ml.dataset_engineering import load_task_dataset
-from ml.explainability import compute_global_shap_summary
+
+if TYPE_CHECKING:
+    from sklearn.pipeline import Pipeline
 
 MODEL_SPECS = [
     ("decision_tree", "Decision Tree"),
@@ -46,6 +22,12 @@ MODEL_SPECS = [
 
 
 def _build_estimator(model_key: str, pos_weight: float) -> Any:
+    from sklearn.calibration import CalibratedClassifierCV
+    from sklearn.ensemble import RandomForestClassifier, StackingClassifier
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.svm import SVC
+    from sklearn.tree import DecisionTreeClassifier
+    from xgboost import XGBClassifier
     if model_key == "decision_tree":
         return DecisionTreeClassifier(max_depth=5, min_samples_leaf=4, class_weight="balanced", random_state=42)
     if model_key == "logistic_regression":
@@ -92,7 +74,12 @@ def _build_estimator(model_key: str, pos_weight: float) -> Any:
     raise ValueError(f"Unknown model key: {model_key}")
 
 
-def _build_pipeline(model_key: str, k_features: int, pos_weight: float) -> Pipeline:
+def _build_pipeline(model_key: str, k_features: int, pos_weight: float) -> "Pipeline":
+    from sklearn.feature_selection import SelectKBest, f_classif
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import StandardScaler
+
     return Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
@@ -112,6 +99,24 @@ def train_and_evaluate_suite(
     k_features: int = 45,
 ) -> dict[str, Any]:
     """Train all 6 models with 5-fold Stratified CV + 20% holdout test and persist artifacts."""
+    import joblib
+    from sklearn.calibration import calibration_curve
+    from sklearn.metrics import (
+        accuracy_score,
+        average_precision_score,
+        brier_score_loss,
+        confusion_matrix,
+        f1_score,
+        precision_score,
+        recall_score,
+        roc_auc_score,
+        roc_curve,
+    )
+    from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
+
+    from ml.dataset_engineering import load_task_dataset
+    from ml.explainability import compute_global_shap_summary
+
     ds = load_task_dataset(task=task, eeg_only=eeg_only)
     X, y = ds.X, ds.y
     k = min(k_features, X.shape[1])
@@ -234,8 +239,10 @@ def load_or_train_suite(task: str = "bipolar_vs_healthy", eeg_only: bool = False
     return train_and_evaluate_suite(task=task, eeg_only=eeg_only)
 
 
-def load_trained_pipeline(model_key: str, task: str = "bipolar_vs_healthy", eeg_only: bool = False) -> tuple[Pipeline, dict[str, Any]]:
+def load_trained_pipeline(model_key: str, task: str = "bipolar_vs_healthy", eeg_only: bool = False) -> tuple["Pipeline", dict[str, Any]]:
     """Return a trained Pipeline and its evaluation bundle."""
+    import joblib
+
     valid_keys = {k for k, _ in MODEL_SPECS}
     if model_key not in valid_keys:
         raise ValueError(f"Unknown model key: {model_key}")
