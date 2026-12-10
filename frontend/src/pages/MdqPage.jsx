@@ -64,7 +64,7 @@ export default function MdqPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7">
+        <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700">Patient / Case</label>
@@ -95,8 +95,8 @@ export default function MdqPage() {
               {domains.map((d, idx) => (
                 <label
                   key={d.id}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-xs transition ${
-                    items[idx] ? 'border-teal-600 bg-teal-50/40' : 'border-slate-200 hover:bg-slate-50'
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-xs transition ${
+                    items[idx] ? 'border-indigo-500 bg-indigo-50/50' : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <input
@@ -107,7 +107,7 @@ export default function MdqPage() {
                       next[idx] = e.target.checked;
                       setItems(next);
                     }}
-                    className="mt-0.5 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+                    className="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                   />
                   <div>
                     <div className="font-semibold text-slate-800">
@@ -165,7 +165,7 @@ export default function MdqPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-60"
           >
             <ClipboardCheck className="h-4 w-4" />
             {submitting ? 'Scoring & Saving...' : 'Score & Save MDQ Assessment'}
@@ -175,14 +175,14 @@ export default function MdqPage() {
         <div className="space-y-5 lg:col-span-5">
           {latestCreated && (
             <div
-              className={`rounded-xl border p-5 ${
+              className={`rounded-2xl border p-5 shadow-2xs ${
                 latestCreated.screen_positive
                   ? 'border-amber-300 bg-amber-50'
-                  : 'border-teal-200 bg-teal-50/70'
+                  : 'border-emerald-200 bg-emerald-50/70'
               }`}
             >
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800">
-                <CheckCircle2 className="h-4 w-4 text-teal-700" /> Saved MDQ Result
+                <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Saved MDQ Result
               </div>
               <div className="mt-2 text-sm font-bold text-slate-900">{latestCreated.interpretation}</div>
               <div className="mt-1 font-mono text-xs text-slate-600">
@@ -192,18 +192,18 @@ export default function MdqPage() {
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
             <h2 className="text-sm font-semibold text-slate-900">MDQ Assessment History</h2>
             <div className="mt-3 space-y-2.5">
               {assessments.map((a) => (
-                <div key={a.id} className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 text-xs">
+                <div key={a.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">
                       {a.patient_name || 'Unlinked'} ({a.patient_code || `MDQ-${a.id}`})
                     </span>
                     <span
-                      className={`rounded px-2 py-0.5 text-[10px] font-semibold ${
-                        a.screen_positive ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'
+                      className={`rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                        a.screen_positive ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
                       }`}
                     >
                       {a.screen_positive ? 'Positive Screen' : 'Negative / Subthreshold'}

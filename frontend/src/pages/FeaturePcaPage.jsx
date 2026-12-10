@@ -99,27 +99,27 @@ export default function FeaturePcaPage() {
 
       {/* Selected Breakdown */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-[11px] text-slate-500">Selected Subset Size</div>
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500">Selected Feature Subset</div>
           <div className="mt-1 font-mono text-2xl font-bold text-slate-900">{data.selected_k}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-[11px] text-slate-500">AB Power Features</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-teal-700">{data.selected_breakdown.AB}</div>
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500">Spectral Power Features</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-indigo-700">{data.selected_breakdown.AB}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-[11px] text-slate-500">COH Connectivity Features</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-blue-700">{data.selected_breakdown.COH}</div>
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500">Connectivity Features</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-sky-700">{data.selected_breakdown.COH}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-[11px] text-slate-500">Demographic Features</div>
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500">Demographic Features</div>
           <div className="mt-1 font-mono text-2xl font-bold text-amber-700">{data.selected_breakdown.Demographic}</div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* 2D PCA Scatter */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
           <h2 className="text-sm font-semibold text-slate-900">2D PCA Projection (PC1 vs PC2)</h2>
           <p className="text-[11px] text-slate-500">
             {data.class_names[1]} vs {data.class_names[0]} across Top-{data.selected_k} features
@@ -132,15 +132,15 @@ export default function FeaturePcaPage() {
                 <YAxis type="number" dataKey="pc2" name="PC2" tick={{ fontSize: 11 }} />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Scatter name={data.class_names[0]} data={negPts} fill="#1d4ed8" fillOpacity={0.75} />
-                <Scatter name={data.class_names[1]} data={posPts} fill="#b45309" fillOpacity={0.85} />
+                <Scatter name={data.class_names[0]} data={negPts} fill="#0284c7" fillOpacity={0.75} />
+                <Scatter name={data.class_names[1]} data={posPts} fill="#4f46e5" fillOpacity={0.85} />
               </ScatterChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Scree Plot */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
           <h2 className="text-sm font-semibold text-slate-900">PCA Explained Variance Scree & Cumulative Curve</h2>
           <p className="text-[11px] text-slate-500">Individual component variance (%) and cumulative retention (%)</p>
           <div className="mt-3 h-72">
@@ -151,8 +151,8 @@ export default function FeaturePcaPage() {
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="variance_pct" name="Component Variance (%)" fill="#0f766e" radius={[4, 4, 0, 0]} />
-                <Line type="monotone" dataKey="cumulative_pct" name="Cumulative (%)" stroke="#b45309" strokeWidth={2} />
+                <Bar dataKey="variance_pct" name="Component Variance (%)" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                <Line type="monotone" dataKey="cumulative_pct" name="Cumulative (%)" stroke="#d97706" strokeWidth={2} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -160,7 +160,7 @@ export default function FeaturePcaPage() {
       </div>
 
       {/* Top Ranked Features Table */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
         <h2 className="text-sm font-semibold text-slate-900">Top Selected EEG & Demographic Features (ANOVA F & Mutual Information)</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-xs">
@@ -184,7 +184,7 @@ export default function FeaturePcaPage() {
                       {f.type}
                     </span>
                   </td>
-                  <td className="py-1.5 text-right font-mono font-semibold text-teal-700">{f.f_score}</td>
+                  <td className="py-1.5 text-right font-mono font-semibold text-indigo-700">{f.f_score}</td>
                   <td className="py-1.5 text-right font-mono text-slate-500">{f.p_value}</td>
                   <td className="py-1.5 text-right font-mono">{f.mi_score}</td>
                 </tr>

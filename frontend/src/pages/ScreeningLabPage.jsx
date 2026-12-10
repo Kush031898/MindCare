@@ -90,23 +90,23 @@ export default function ScreeningLabPage({ onOpenReport }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">EEG Screening & SHAP Inference Lab</h1>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">EEG Screening Lab</h1>
         <p className="mt-0.5 text-xs text-slate-500">
-          Select a BRMH resting-state EEG recording or upload a feature CSV row to run multi-model screening and local SHAP explanations.
+          Select a reference EEG recording or upload a feature CSV row to generate screening probabilities and key contributing factors.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Control Panel */}
-        <form onSubmit={handleRun} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+        <form onSubmit={handleRun} className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-5">
           <div>
             <label className="block text-xs font-semibold text-slate-700">1. Link Patient Record (Optional)</label>
             <select
               value={selectedPatient}
               onChange={(e) => setSelectedPatient(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-teal-600 focus:outline-none"
             >
-              <option value="">Unlinked Research Evaluation</option>
+              <option value="">Unlinked Evaluation</option>
               {patients.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.patient_code} — {p.full_name} ({p.age}y, {p.sex})
@@ -116,11 +116,11 @@ export default function ScreeningLabPage({ onOpenReport }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">2. BRMH EEG Cohort Recording</label>
+            <label className="block text-xs font-semibold text-slate-700">2. Reference EEG Recording</label>
             <select
               value={selectedSample}
               onChange={(e) => setSelectedSample(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-teal-600 focus:outline-none"
             >
               {samples.map((s) => (
                 <option key={s.sample_id} value={s.sample_id}>
@@ -148,7 +148,7 @@ export default function ScreeningLabPage({ onOpenReport }) {
               <select
                 value={modelKey}
                 onChange={(e) => setModelKey(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs focus:border-teal-600 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs focus:border-indigo-600 focus:outline-none"
               >
                 {MODELS.map((m) => (
                   <option key={m.key} value={m.key}>
@@ -164,13 +164,13 @@ export default function ScreeningLabPage({ onOpenReport }) {
               type="checkbox"
               checked={eegOnly}
               onChange={(e) => setEegOnly(e.target.checked)}
-              className="rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
             <span>EEG-only mode (exclude age, sex, education, and IQ features)</span>
           </label>
 
           {/* Sensitivity Band Multipliers */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 Band Power Perturbation (What-If Sensitivity)
@@ -178,7 +178,7 @@ export default function ScreeningLabPage({ onOpenReport }) {
               <button
                 type="button"
                 onClick={resetMultipliers}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-700 hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 hover:underline"
               >
                 <RotateCcw className="h-3 w-3" /> Reset
               </button>
@@ -204,7 +204,7 @@ export default function ScreeningLabPage({ onOpenReport }) {
                     step="0.05"
                     value={bandMults[key]}
                     onChange={(e) => setBandMults((prev) => ({ ...prev, [key]: Number(e.target.value) }))}
-                    className="w-full accent-teal-700"
+                    className="w-full accent-indigo-600"
                   />
                 </div>
               ))}
@@ -244,32 +244,32 @@ export default function ScreeningLabPage({ onOpenReport }) {
           <button
             type="submit"
             disabled={running}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
-            {running ? 'Running ML Ensemble & SHAP...' : 'Run Screening & Generate Explanation'}
+            {running ? 'Running Ensemble & Explanations...' : 'Run Screening & Generate Explanation'}
           </button>
         </form>
 
         {/* Right Screening Output & SHAP Panel */}
         <div className="space-y-5 lg:col-span-7">
           {!result ? (
-            <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+            <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-2xs">
               <BrainCircuit className="h-10 w-10 text-slate-300" />
-              <h3 className="mt-3 text-sm font-semibold text-slate-800">Ready for EEG Inference</h3>
+              <h3 className="mt-3 text-sm font-semibold text-slate-800">Ready for EEG Screening</h3>
               <p className="mt-1 max-w-md text-xs text-slate-500">
-                Choose a BRMH EEG recording or upload a feature CSV row, then run screening to view multi-model
-                consensus probabilities, local SHAP attributions, and AB band power distribution.
+                Choose a reference EEG recording or upload a feature CSV row, then run screening to view multi-model
+                consensus probabilities and key contributing factors.
               </p>
             </div>
           ) : (
             <>
               {/* Prediction Banner */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-teal-700">{result.screening_code}</span>
+                      <span className="font-mono text-xs font-semibold text-indigo-700">{result.screening_code}</span>
                       {result.ground_truth && (
                         <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
                           Dataset Label: {result.ground_truth}
@@ -291,7 +291,7 @@ export default function ScreeningLabPage({ onOpenReport }) {
                       </div>
                       <div
                         className={`font-mono text-2xl font-bold ${
-                          result.bipolar_probability >= 0.5 ? 'text-amber-700' : 'text-teal-700'
+                          result.bipolar_probability >= 0.5 ? 'text-amber-700' : 'text-emerald-700'
                         }`}
                       >
                         {(result.bipolar_probability * 100).toFixed(1)}%
@@ -334,9 +334,9 @@ export default function ScreeningLabPage({ onOpenReport }) {
               </div>
 
               {/* Local SHAP Waterfall */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
                 <div className="mb-3">
-                  <h3 className="text-sm font-semibold text-slate-900">Local Explainable AI (SHAP Feature Attributions)</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">Key Contributing Factors (SHAP)</h3>
                   <p className="text-[11px] text-slate-500">{result.shap_note}</p>
                 </div>
                 <ShapWaterfall
@@ -346,8 +346,8 @@ export default function ScreeningLabPage({ onOpenReport }) {
               </div>
 
               {/* Sample AB Band Power */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
-                <h3 className="text-sm font-semibold text-slate-900">Sample Mean Absolute Band Power (µV²)</h3>
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
+                <h3 className="text-sm font-semibold text-slate-900">Sample Spectral Band Power (µV²)</h3>
                 <div className="mt-3 h-52">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={result.band_summary}>
@@ -355,7 +355,7 @@ export default function ScreeningLabPage({ onOpenReport }) {
                       <XAxis dataKey="band" tick={{ fontSize: 11 }} />
                       <YAxis tick={{ fontSize: 11 }} />
                       <Tooltip />
-                      <Bar dataKey="mean_power" name="Mean Power (µV²)" fill="#0f766e" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="mean_power" name="Mean Power (µV²)" fill="#4f46e5" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

@@ -15,12 +15,12 @@ import { RefreshCw } from 'lucide-react';
 import { api } from '../api/client';
 
 const MODEL_COLORS = {
-  stacking_ensemble: '#0f766e',
-  xgboost: '#1d4ed8',
-  random_forest: '#0369a1',
-  svm: '#b45309',
+  stacking_ensemble: '#4f46e5',
+  xgboost: '#0284c7',
+  random_forest: '#059669',
+  svm: '#d97706',
   logistic_regression: '#64748b',
-  decision_tree: '#be123c',
+  decision_tree: '#e11d48',
 };
 
 export default function ModelsShapPage({ user }) {
@@ -136,7 +136,7 @@ export default function ModelsShapPage({ user }) {
       {error && (
         <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">{error}</div>
       )}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
         <h2 className="text-sm font-semibold text-slate-900">
           Classifier Comparison ({bundle.sample_count} samples • Top-{bundle.k_features} features)
         </h2>
@@ -161,18 +161,18 @@ export default function ModelsShapPage({ user }) {
                   key={m.model_key}
                   onClick={() => setSelectedModel(m.model_key)}
                   className={`cursor-pointer transition hover:bg-slate-50 ${
-                    selectedModel === m.model_key ? 'bg-teal-50/50' : ''
+                    selectedModel === m.model_key ? 'bg-indigo-50/60' : ''
                   }`}
                 >
                   <td className="py-2 font-semibold text-slate-900">
                     <span className="inline-flex items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: MODEL_COLORS[m.model_key] || '#0f766e' }}
+                        style={{ backgroundColor: MODEL_COLORS[m.model_key] || '#4f46e5' }}
                       />
                       {m.model_name}
                       {idx === 0 && (
-                        <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
+                        <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800">
                           Best CV AUC
                         </span>
                       )}
@@ -198,7 +198,7 @@ export default function ModelsShapPage({ user }) {
 
       {/* ROC + Calibration + Confusion Matrix */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-4">
           <h3 className="text-sm font-semibold text-slate-900">ROC Curve ({selectedModel.replace(/_/g, ' ')})</h3>
           <div className="mt-3 h-60">
             <ResponsiveContainer width="100%" height="100%">
@@ -207,13 +207,13 @@ export default function ModelsShapPage({ user }) {
                 <XAxis dataKey="fpr" type="number" domain={[0, 1]} tick={{ fontSize: 10 }} label={{ value: 'FPR', position: 'insideBottom', offset: -2, fontSize: 10 }} />
                 <YAxis type="number" domain={[0, 1]} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="tpr" name="TPR" stroke="#0f766e" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="tpr" name="TPR" stroke="#4f46e5" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-4">
           <h3 className="text-sm font-semibold text-slate-900">Probability Calibration Curve</h3>
           <div className="mt-3 h-60">
             <ResponsiveContainer width="100%" height="100%">
@@ -222,31 +222,31 @@ export default function ModelsShapPage({ user }) {
                 <XAxis dataKey="predicted" type="number" domain={[0, 1]} tick={{ fontSize: 10 }} />
                 <YAxis type="number" domain={[0, 1]} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="observed" name="Observed Fraction" stroke="#1d4ed8" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="observed" name="Observed Fraction" stroke="#0284c7" strokeWidth={2.5} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-4">
           <h3 className="text-sm font-semibold text-slate-900">Out-of-Fold Confusion Matrix</h3>
           {cm && (
             <div className="mt-5 grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-lg border border-teal-200 bg-teal-50 p-4">
-                <div className="text-[11px] text-teal-800">True Negative ({cm.labels[0]})</div>
-                <div className="mt-1 font-mono text-2xl font-bold text-teal-900">{cm.tn}</div>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <div className="text-[11px] text-emerald-800">True Negative ({cm.labels[0]})</div>
+                <div className="mt-1 font-mono text-2xl font-bold text-emerald-900">{cm.tn}</div>
               </div>
-              <div className="rounded-lg border border-rose-200 bg-rose-50 p-4">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
                 <div className="text-[11px] text-rose-800">False Positive</div>
                 <div className="mt-1 font-mono text-2xl font-bold text-rose-900">{cm.fp}</div>
               </div>
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
                 <div className="text-[11px] text-amber-800">False Negative</div>
                 <div className="mt-1 font-mono text-2xl font-bold text-amber-900">{cm.fn}</div>
               </div>
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                <div className="text-[11px] text-blue-800">True Positive ({cm.labels[1]})</div>
-                <div className="mt-1 font-mono text-2xl font-bold text-blue-900">{cm.tp}</div>
+              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
+                <div className="text-[11px] text-indigo-800">True Positive ({cm.labels[1]})</div>
+                <div className="mt-1 font-mono text-2xl font-bold text-indigo-900">{cm.tp}</div>
               </div>
             </div>
           )}
@@ -255,7 +255,7 @@ export default function ModelsShapPage({ user }) {
 
       {/* Global SHAP Importance + Stacking Meta-Weights */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-8">
           <h2 className="text-sm font-semibold text-slate-900">Global SHAP Feature Importance (Mean |SHAP|)</h2>
           <p className="text-[11px] text-slate-500">{bundle.global_shap?.explainer}</p>
           <div className="mt-3 h-80">
@@ -265,22 +265,22 @@ export default function ModelsShapPage({ user }) {
                 <XAxis type="number" tick={{ fontSize: 10 }} />
                 <YAxis type="category" dataKey="feature" width={190} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#0f766e" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#4f46e5" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-4">
           <h2 className="text-sm font-semibold text-slate-900">Stacking Meta-Learner Weights</h2>
           <p className="mt-0.5 text-[11px] text-slate-500">
             Logistic Regression meta-classifier weights learned over out-of-fold base predictions.
           </p>
           <div className="mt-4 space-y-2.5">
             {(bundle.global_shap?.stacking_meta_weights || []).map((w) => (
-              <div key={w.base_model} className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+              <div key={w.base_model} className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
                 <span className="font-mono font-semibold text-slate-800">{w.base_model}</span>
-                <span className="font-mono font-bold text-teal-700">{w.meta_weight.toFixed(4)}</span>
+                <span className="font-mono font-bold text-indigo-700">{w.meta_weight.toFixed(4)}</span>
               </div>
             ))}
           </div>

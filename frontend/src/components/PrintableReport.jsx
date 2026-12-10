@@ -18,7 +18,7 @@ export default function PrintableReport({ detail, onClose }) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
             >
               <Printer className="h-3.5 w-3.5" /> Print / Save PDF
             </button>
@@ -34,8 +34,8 @@ export default function PrintableReport({ detail, onClose }) {
         {/* Report Header */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-              MindCare AI • QEEG & Explainable Screening Unit
+            <div className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
+              MindCare AI • Clinical Screening Unit
             </div>
             <h1 className="mt-1 text-2xl font-bold text-slate-900">
               Preliminary Bipolar EEG Screening Summary
@@ -138,7 +138,7 @@ export default function PrintableReport({ detail, onClose }) {
             {shapTop.slice(0, 8).map((item) => (
               <div key={item.feature} className="flex items-center justify-between rounded border border-slate-200 px-3 py-1.5 text-xs">
                 <span className="truncate font-mono text-[11px] text-slate-800">{item.feature}</span>
-                <span className={`font-mono font-semibold ${item.shap_value >= 0 ? 'text-amber-700' : 'text-teal-700'}`}>
+                <span className={`font-mono font-semibold ${item.shap_value >= 0 ? 'text-indigo-700' : 'text-emerald-700'}`}>
                   {item.shap_value >= 0 ? '+' : ''}
                   {item.shap_value.toFixed(4)}
                 </span>

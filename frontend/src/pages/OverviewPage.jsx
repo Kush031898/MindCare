@@ -1,8 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, BrainCircuit, CheckCircle2, ClipboardCheck, Clock, Database, Users } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  BrainCircuit,
+  ClipboardCheck,
+  Clock,
+  FileText,
+  Sparkles,
+  Users,
+} from 'lucide-react';
 import { api } from '../api/client';
 
-export default function OverviewPage({ onNavigate }) {
+export default function OverviewPage({ onNavigate, user }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -20,148 +29,190 @@ export default function OverviewPage({ onNavigate }) {
   }
   if (error || !data) {
     return (
-      <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-xs text-rose-700">
+      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-xs text-rose-700">
         {error || 'Unable to load overview data.'}
       </div>
     );
   }
 
-  const best = data.best_model;
-  const stack = data.stacking_model;
+  const quickActions = [
+    {
+      page: 'screening',
+      title: 'EEG Screening Lab',
+      desc: 'Evaluate an EEG recording with multi-model probability scoring and key factor attributions.',
+      icon: BrainCircuit,
+      accent: 'text-indigo-700 bg-indigo-50 border-indigo-100',
+    },
+    {
+      page: 'mdq',
+      title: 'MDQ Assessment',
+      desc: 'Complete or review the 13-item Mood Disorder Questionnaire alongside EEG findings.',
+      icon: ClipboardCheck,
+      accent: 'text-sky-700 bg-sky-50 border-sky-100',
+    },
+    {
+      page: 'mood',
+      title: 'Daily Mood Journal',
+      desc: 'Track daily mood, activation energy, and sleep patterns with automated trend alerts.',
+      icon: Activity,
+      accent: 'text-emerald-700 bg-emerald-50 border-emerald-100',
+    },
+    {
+      page: 'reports',
+      title: 'Review Queue & Reports',
+      desc: 'Manage patient records, complete clinician sign-offs, and print clinical summary reports.',
+      icon: FileText,
+      accent: 'text-slate-700 bg-slate-100 border-slate-200',
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Clinical Neuro-Screening Overview</h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {data.dataset.name} • {data.dataset.total_records} total EEG recordings • {data.dataset.usable_features} extracted features
-          </p>
+      {/* Welcome Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950 p-6 text-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-medium text-indigo-200">
+              <Sparkles className="h-3 w-3" />
+              MindCare Clinical Workstation
+            </div>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">
+              Welcome back, {user?.full_name || 'Clinician'}
+            </h1>
+            <p className="mt-1 text-xs text-slate-300">
+              Monitor recent EEG screenings, patient mood trajectories, and pending clinician evaluations.
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('screening')}
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-400"
+          >
+            <BrainCircuit className="h-4 w-4" /> New EEG Screening
+          </button>
         </div>
-        <button
-          onClick={() => onNavigate('screening')}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
-        >
-          <BrainCircuit className="h-4 w-4" /> Launch EEG Screening Lab
-        </button>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Bipolar vs Control Cohort</span>
-            <Database className="h-4 w-4 text-teal-700" />
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>Registered Patients</span>
+            <span className="rounded-xl bg-sky-50 p-2 text-sky-700">
+              <Users className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
-            {data.dataset.bipolar_count} <span className="text-sm font-normal text-slate-400">vs</span> {data.dataset.healthy_count}
-          </div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            +{data.dataset.depression_count} Depressive disorder differential cases
-          </div>
+          <div className="mt-3 font-mono text-2xl font-bold text-slate-900">{data.counts.patients}</div>
+          <div className="mt-1 text-[11px] text-slate-500">Active profiles in care roster</div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Top CV ROC-AUC ({best.model_name})</span>
-            <CheckCircle2 className="h-4 w-4 text-teal-700" />
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>EEG Screenings</span>
+            <span className="rounded-xl bg-indigo-50 p-2 text-indigo-700">
+              <BrainCircuit className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
-            {(best.cv_roc_auc * 100).toFixed(1)}%
-          </div>
-          <div className="mt-1 font-mono text-[11px] text-slate-500">
-            Stacking ROC-AUC: {(stack.cv_roc_auc * 100).toFixed(1)}% • F1: {(stack.cv_f1 * 100).toFixed(1)}%
-          </div>
+          <div className="mt-3 font-mono text-2xl font-bold text-slate-900">{data.counts.screenings}</div>
+          <div className="mt-1 text-[11px] text-slate-500">Completed neuro-screening runs</div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Registered Cohort Patients</span>
-            <Users className="h-4 w-4 text-blue-700" />
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>Pending Reviews</span>
+            <span className="rounded-xl bg-amber-50 p-2 text-amber-700">
+              <Clock className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-slate-900">{data.counts.patients}</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            {data.counts.screenings} EEG screenings • {data.counts.pending_reviews} pending review
-          </div>
+          <div className="mt-3 font-mono text-2xl font-bold text-slate-900">{data.counts.pending_reviews}</div>
+          <div className="mt-1 text-[11px] text-slate-500">Awaiting clinician sign-off</div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Adjunct Self-Monitoring</span>
-            <ClipboardCheck className="h-4 w-4 text-amber-600" />
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <span>MDQ & Mood Logs</span>
+            <span className="rounded-xl bg-emerald-50 p-2 text-emerald-700">
+              <ClipboardCheck className="h-4 w-4" />
+            </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-slate-900">
-            {data.counts.mdq_assessments} <span className="text-sm font-normal text-slate-400">MDQ</span> / {data.counts.mood_logs}{' '}
-            <span className="text-sm font-normal text-slate-400">Mood</span>
+          <div className="mt-3 font-mono text-2xl font-bold text-slate-900">
+            {data.counts.mdq_assessments} <span className="text-sm font-normal text-slate-400">MDQ</span> /{' '}
+            {data.counts.mood_logs} <span className="text-sm font-normal text-slate-400">Logs</span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-500">Supporting symptom & longitudinal logs</div>
+          <div className="mt-1 text-[11px] text-slate-500">Supporting symptom & longitudinal records</div>
         </div>
       </div>
 
-      {/* Pipeline Module Cards + Recent Screenings */}
+      {/* Clinical Actions + Recent Screenings */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-7">
-          <h2 className="text-sm font-semibold text-slate-900">System Architecture Modules</h2>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs lg:col-span-7">
+          <h2 className="text-sm font-bold text-slate-900">Clinical Workflows</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Direct access to every analytical and clinical stage in the MindCare AI pipeline.
+            Select a module to evaluate patients, log daily mood trends, or review screening reports.
           </p>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {[
-              { page: 'eda', title: '1. Dataset Engineering & EDA', desc: 'BRMH cohort audit, missingness, demographics & class balance.' },
-              { page: 'bandpower', title: '2. AB Band Power Topomap', desc: 'Delta through Gamma power across 19 scalp electrodes.' },
-              { page: 'connectivity', title: '3. COH Connectivity Matrices', desc: '19×19 functional coherence heatmaps and edge effect sizes.' },
-              { page: 'pca', title: '4. Feature Selection & PCA', desc: 'SelectKBest ANOVA/MI rankings and 2D PCA cluster separation.' },
-              { page: 'models', title: '5–6. ML Suite & SHAP XAI', desc: 'DT, LR, SVM, RF, XGBoost, Stacking, calibration & global SHAP.' },
-              { page: 'reports', title: '7–8. Clinician Queue & Reports', desc: 'Sign-off workflow, MDQ integration & printable PDF summaries.' },
-            ].map((mod) => (
-              <button
-                key={mod.page}
-                onClick={() => onNavigate(mod.page)}
-                className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-left transition hover:border-teal-700/40 hover:bg-teal-50/30"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-900">
-                    <span>{mod.title}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" />
+            {quickActions.map((act) => {
+              const Icon = act.icon;
+              return (
+                <button
+                  key={act.page}
+                  onClick={() => onNavigate(act.page)}
+                  className="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/60 p-4 text-left transition hover:border-indigo-300 hover:bg-indigo-50/30"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className={`inline-flex rounded-xl border p-2 ${act.accent}`}>
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" />
+                    </div>
+                    <div className="mt-3 text-xs font-semibold text-slate-900">{act.title}</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{act.desc}</p>
                   </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{mod.desc}</p>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-5">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">Recent EEG Screenings</h2>
-            <button onClick={() => onNavigate('reports')} className="text-xs font-semibold text-teal-700 hover:underline">
-              View all
+            <h2 className="text-sm font-bold text-slate-900">Recent EEG Screenings</h2>
+            <button onClick={() => onNavigate('reports')} className="text-xs font-semibold text-indigo-600 hover:underline">
+              View queue
             </button>
           </div>
 
           {data.recent_screenings.length === 0 ? (
-            <div className="mt-8 rounded-lg border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
-              No screenings recorded yet. Open the EEG Screening Lab to evaluate a BRMH recording or upload CSV features.
+            <div className="mt-6 rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
+              No screenings recorded yet. Open the EEG Screening Lab to run an evaluation.
             </div>
           ) : (
-            <div className="mt-3 divide-y divide-slate-100">
+            <div className="mt-4 divide-y divide-slate-100">
               {data.recent_screenings.map((s) => (
-                <div key={s.id} className="flex items-center justify-between py-2.5 text-xs">
-                  <div>
-                    <div className="font-semibold text-slate-900">
-                      {s.patient_name || 'Research Sample'}{' '}
+                <div key={s.id} className="flex items-center justify-between py-3 text-xs">
+                  <div className="min-w-0 pr-3">
+                    <div className="truncate font-semibold text-slate-900">
+                      {s.patient_name || 'Clinical Evaluation'}{' '}
                       <span className="font-mono text-[11px] font-normal text-slate-500">{s.screening_code}</span>
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500">
-                      <Clock className="h-3 w-3" /> {s.model_used} • {s.predicted_label}
+                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+                      <Clock className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{s.predicted_label}</span>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="font-mono font-semibold text-slate-900">
+                  <div className="shrink-0 text-right">
+                    <div className="font-mono font-bold text-slate-900">
                       {(s.bipolar_probability * 100).toFixed(1)}%
                     </div>
-                    <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] capitalize text-slate-600">
+                    <span
+                      className={`mt-0.5 inline-block rounded-md px-2 py-0.5 text-[10px] font-semibold capitalize ${
+                        s.clinician_status === 'reviewed'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : s.clinician_status === 'follow_up_recommended'
+                          ? 'bg-amber-50 text-amber-800'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
                       {s.clinician_status.replace(/_/g, ' ')}
                     </span>
                   </div>

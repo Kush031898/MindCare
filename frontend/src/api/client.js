@@ -43,11 +43,6 @@ export const api = {
     apiFetch('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   me: () => apiFetch('/auth/me'),
   overview: () => apiFetch('/overview'),
-  eda: () => apiFetch('/eda'),
-  bandPower: (sampleId = '') =>
-    apiFetch(`/eeg/band-power${sampleId ? `?sample_id=${encodeURIComponent(sampleId)}` : ''}`),
-  coherence: (band = 'C.alpha', sampleId = '') =>
-    apiFetch(`/eeg/coherence?band=${encodeURIComponent(band)}${sampleId ? `&sample_id=${encodeURIComponent(sampleId)}` : ''}`),
   pca: (task = 'bipolar_vs_healthy', eegOnly = false, topK = 30) =>
     apiFetch(`/features/pca?task=${encodeURIComponent(task)}&eeg_only=${eegOnly}&top_k=${topK}`),
   modelComparison: (task = 'bipolar_vs_healthy', eegOnly = false) =>
